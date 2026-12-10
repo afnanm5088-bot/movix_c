@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- يحدد أن لغة الموقع الأساسية هي العربية واتجاه الكتابة من اليمين لليسار -->
+    <meta charset="UTF-8">
+    <!-- يجعل الموقع متوافقاً مع أحجام الشاشات المختلفة مثل الجوال والكمبيوتر -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- عنوان الموقع الذي يظهر في تبويب المتصفح -->
+    <title>MOVIX Cinema | Home</title>
+
+    <!-- ربط صفحة HTML بملف التنسيق الخارجي style.css -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* تنسيق زر تغيير اللغة من العربية إلى الإنجليزية */
+        .language-btn {
+            background: #ff1e27;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        /* تنسيق القسم الذي يحتوي على المأكولات في الصفحة الرئيسية */
+        .home-food-showcase {
+            background: #0a0a0a;
+            border: 1px solid #ff1e27;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        /* تنسيق الصورة الرئيسية لقسم المأكولات */
+        .home-food-hero {
+            position: relative;
+            width: 100%;
+            max-height: 360px;
+            overflow: hidden;
+        }
+
+        /* تحديد حجم صورة المأكولات وطريقة عرضها */
+        .home-food-hero img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+            filter: brightness(.55);
+        }
+
+        /* إضافة طبقة فوق الصورة لعرض النصوص عليها */
+        .home-food-hero-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 32px;
+            background: linear-gradient(to left, rgba(0,0,0,.85), rgba(0,0,0,.25));
+        }
+
+        /* تنسيق عنوان قسم المأكولات الموجود فوق الصورة */
+        .home-food-hero-overlay h2 {
+            margin: 0 0 10px;
+            color: white;
+            font-size: 28px;
+        }
+
+        /* تنسيق الوصف الموجود فوق صورة المأكولات */
+        .home-food-hero-overlay p {
+            margin: 0;
+            color: #e5e5e5;
+            max-width: 580px;
+            line-height: 1.7;
+        }
+
+        /* تحديد المساحة الداخلية لقائمة المأكولات */
+        .home-food-menu {
+            padding: 28px;
+        }
+
+        /* ترتيب بطاقات المأكولات في شبكة تتناسب مع حجم الشاشة */
+        .home-food-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        /* تنسيق بطاقة كل صنف من أصناف المأكولات */
+        .home-food-item {
+            background: #000;
+            border: 1px solid #2b2b2b;
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        /* ترتيب اسم الصنف والسعر داخل البطاقة */
+        .home-food-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        /* تنسيق أسماء المأكولات */
+        .home-food-item h3 {
+            margin: 0 0 6px;
+            color: white;
+            font-size: 18px;
+        }
+
+        /* تنسيق وصف كل صنف من المأكولات */
+        .home-food-item p {
+            margin: 0;
+            color: #b8b8b8;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* تنسيق أسعار المأكولات وإظهارها باللون الأحمر */
+        .home-food-price {
+            color: #ff1e27;
+            font-weight: bold;
+            font-size: 16px;
+            white-space: nowrap;
+        }
+
+        /* ترتيب أزرار زيادة ونقصان الكمية */
+        .home-food-qty {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* تنسيق أزرار زيادة ونقصان الكمية */
+        .home-food-qty button {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: 1px solid #ff1e27;
+            background: #0a0a0a;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        /* تغيير لون الزر عند مرور المؤشر عليه */
+        .home-food-qty button:hover {
+            background: #ff1e27;
+        }
+
+        /* تنسيق الرقم الذي يوضح كمية الصنف المختارة */
+        .home-food-qty span {
+            color: white;
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* تنسيق الجزء السفلي الذي يعرض إجمالي الطلب وأزرار التأكيد */
+        .home-food-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-top: 18px;
+            border-top: 1px solid #242424;
+            color: white;
+        }
+
+        /* تكبير خط إجمالي قيمة الطلب */
+        .home-food-total {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* تمييز قيمة الإجمالي باللون الأحمر */
+        .home-food-total span {
+            color: #ff1e27;
+        }
+
+        /* ترتيب أزرار تأكيد الطلب والانتقال لصفحة المأكولات */
+        .home-food-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* تنسيق زر تأكيد الطلب */
+        .home-food-confirm {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #ff1e27;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* تنسيق رسالة حالة الطلب التي تظهر بعد الضغط على التأكيد */
+        .home-food-status {
+            width: 100%;
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: #122618;
+            border: 1px solid #2ecc71;
+            color: white;
+            display: none;
+        }
+
+        /* MOVIX Video Section */
+        /* تنسيق الإطار الذي يحتوي على فيديو MOVIX */
+        .movix-video-section {
+            background: #0a0a0a;
+            border: 1px solid #ff1e27;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* تنسيق النص الموجود فوق الفيديو */
+        .movix-video-section p {
+            color: #ddd;
+            margin-bottom: 18px;
+            line-height: 1.7;
+        }
+
+        /* تحديد حجم الفيديو وطريقة عرضه داخل الصفحة */
+        .movix-video-section video {
+            width: 100%;
+            max-width: 900px;
+            border-radius: 10px;
+            display: block;
+            margin: auto;
+            background: #000;
+        }
+
+        /* تنسيق الجزء السفلي من الموقع (Footer) */
+        .site-footer {
+            background: #080808;
+            border-top: 1px solid #ff1e27;
+            text-align: center;
+            padding: 30px 15px;
+            margin-top: 40px;
+            color: #bbb;
+        }
+
+        /* تنسيق عنوان قسم التواصل معنا */
+        .site-footer h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        /* ترتيب روابط التواصل بشكل عمودي */
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        /* تنسيق روابط التواصل */
+        .footer-contact a {
+            color: white;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        /* تغيير لون روابط التواصل عند مرور المؤشر عليها */
+        .footer-contact a:hover {
+            color: #ff1e27;
+        }
+
+        /* إعطاء رابط واتساب لوناً أخضر لتمييزه */
+        .whatsapp-link {
+            background: #128c4a;
+            padding: 10px 20px;
+            border-radius: 7px;
+        }
+
+        /* تغيير لون زر واتساب عند مرور المؤشر عليه */
+        .whatsapp-link:hover {
+            background: #0d703b;
+            color: white !important;
+        }
+
+        /* تنسيق نص حقوق الملكية الموجود أسفل الموقع */
+        .footer-copy {
+            font-size: 13px;
+            color: #777;
+            margin-top: 20px;
+        }
+
+        /* إضافة دعم الجوال فقط دون تغيير التنسيقات الأساسية */
+        @media (max-width: 768px) {
+            body,
+            section,
+            header,
+            footer {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+
+            header {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            header nav ul {
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 0;
+            }
+
+            .movies-grid {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            }
+        }
+
+        /* تعديلات خاصة بالشاشات الصغيرة مثل الهواتف */
+        @media (max-width: 600px) {
+
+            /* تقليل ارتفاع صورة المأكولات على الجوال */
+            .home-food-hero img {
+                height: 260px;
+            }
+
+            /* تقليل المسافة الداخلية للنص فوق الصورة */
+            .home-food-hero-overlay {
+                padding: 18px;
+            }
+
+            /* تصغير عنوان المأكولات ليناسب شاشة الجوال */
+            .home-food-hero-overlay h2 {
+                font-size: 21px;
+            }
+
+            /* تقليل المساحة الداخلية لقائمة المأكولات على الجوال */
+            .home-food-menu {
+                padding: 15px;
+            }
+
+            /* تقليل المساحة الداخلية لقسم الفيديو على الجوال */
+            .movix-video-section {
+                padding: 12px;
+            }
+
+            .home-food-list {
+                grid-template-columns: 1fr;
+            }
+
+            .home-food-footer,
+            .home-food-actions {
+                width: 100%;
+            }
+
+            .home-food-actions .btn,
+            .home-food-confirm {
+                flex: 1 1 auto;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- بداية رأس الموقع ويحتوي على الشعار والقائمة وزر اللغة -->
+    <!-- Header -->
+    <header>
+
+        <!-- شعار MOVIX، وعند الضغط عليه يعود المستخدم للصفحة الرئيسية -->
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.jpg" alt="MOVIX Logo">
+            </a>
+        </div>
+
+        <!-- قائمة التنقل بين صفحات الموقع المختلفة -->
+        <nav>
+            <ul>
+                <!-- رابط الصفحة الرئيسية -->
+                <li><a href="index.html" class="active" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+
+                <!-- رابط صفحة جميع الأفلام -->
+                <li><a href="movies.html" data-ar="جميع الأفلام" data-en="All Movies">جميع الأفلام</a></li>
+
+                <!-- رابط يعرض أفلام الأكشن والرعب باستخدام cat لتحديد التصنيف -->
+                <li><a href="movies.html?cat=action" data-ar="أكشن ورعب" data-en="Action & Horror">أكشن ورعب</a></li>
+
+                <!-- رابط يعرض أفلام الكوميديا والدراما -->
+                <li><a href="movies.html?cat=comedy" data-ar="كوميديا ودراما" data-en="Comedy & Drama">كوميديا ودراما</a></li>
+
+                <!-- رابط يعرض أفلام الكرتون -->
+                <li><a href="movies.html?cat=cartoon" data-ar="كرتون" data-en="Cartoons">كرتون</a></li>
+
+                <!-- رابط صفحة المأكولات والمشروبات -->
+                <li><a href="food.html" data-ar="مأكولات" data-en="Food">مأكولات</a></li>
+
+                <!-- رابط صفحة حجز التذاكر -->
+                <li><a href="booking.html" data-ar="حجز التذاكر" data-en="Book Tickets">حجز التذاكر</a></li>
+
+                <!-- رابط صفحة حساب المستخدم وتذاكره -->
+                <li><a href="booking.html" data-ar="حسابي وتذاكري" data-en="My Account & Tickets">حسابي وتذاكري</a></li>
+
+                <!-- رابط صفحة الموقع والمواقع الجغرافية -->
+                <li><a href="website.html" data-ar="الموقع" data-en="Website">الموقع</a></li>
+            </ul>
+        </nav>
+
+        <!-- زر يسمح للمستخدم بتغيير لغة الموقع -->
+        <button class="language-btn" onclick="toggleLanguage()" id="languageBtn">
+            English
+        </button>
+    </header>
+
+    <!-- بداية القسم الترحيبي الرئيسي الذي يظهر في واجهة الموقع -->
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <!-- العنوان الرئيسي للموقع باللغتين العربية والإنجليزية -->
+            <h1 data-ar="عِش تجربة السينما الحقيقية في MOVIX"
+                data-en="Experience Real Cinema at MOVIX">
+                عِش تجربة السينما الحقيقية في <span>MOVIX</span>
+            </h1>
+
+            <!-- وصف مختصر للخدمات والتجربة السينمائية -->
+            <p data-ar="أحدث الأفلام العالمية، شاشات عرض فائقة الوضوح، ومقاعد مريحة مع أشهى المأكولات الساخنة."
+               data-en="The latest international movies, ultra-clear screens, comfortable seats, and delicious snacks.">
+                أحدث الأفلام العالمية، شاشات عرض فائقة الوضوح، ومقاعد مريحة مع أشهى المأكولات الساخنة.
+            </p>
+
+            <!-- زر ينقل المستخدم إلى صفحة حجز التذاكر -->
+            <a href="booking.html" class="btn"
+               data-ar="احجز تذكرتك الآن" data-en="Book Your Ticket Now">
+                احجز تذكرتك الآن
+            </a>
+
+            <!-- زر ينقل المستخدم إلى صفحة تصفح الأفلام -->
+            <a href="movies.html" class="btn btn-outline"
+               data-ar="تصفح الأفلام" data-en="Browse Movies">
+                تصفح الأفلام
+            </a>
+        </div>
+    </section>
+
+    <!-- بداية قسم عرض أشهر الأفلام الموجودة في الصفحة الرئيسية -->
+    <!-- Featured Movies -->
+    <section class="section">
+        <div class="section-header">
+
+            <!-- عنوان قسم الأفلام -->
+            <h2 data-ar="أشهر الأفلام المعروضة" data-en="Featured Movies">
+                أشهر الأفلام المعروضة
+            </h2>
+
+            <!-- رابط للانتقال إلى جميع الأفلام المميزة -->
+            <a href="movies.html?cat=top"
+               data-ar="عرض الكل ←" data-en="View All →">
+                عرض الكل ←
+            </a>
+        </div>
+
+        <!-- شبكة تحتوي على بطاقات الأفلام وصورها ومعلوماتها -->
+        <div class="movies-grid">
+
+            <!-- بطاقة الفيلم الأول: Peaky Blinders -->
+            <div class="movie-card">
+                <!-- صورة الفيلم مأخوذة من ملف top2.jpg -->
+                <img src="top2.jpg" alt="Peaky Blinders">
+                <div class="movie-info">
+                    <!-- اسم الفيلم -->
+                    <h3>Peaky Blinders</h3>
+                    <div class="movie-meta">
+                        <!-- تقييم الفيلم -->
+                        <span>⭐ 8.9</span>
+                        <!-- مدة الفيلم -->
+                        <span data-ar="⏱ 130 دقيقة" data-en="⏱ 130 min">⏱ 130 دقيقة</span>
+                    </div>
+                    <!-- رابط تفاصيل الفيلم، ويمرر رقم تعريف الفيلم في الرابط -->
+                    <a href="movie-details.html?id=top2" class="btn"
+                       data-ar="التفاصيل والحجز" data-en="Details & Booking">
+                        التفاصيل والحجز
+                    </a>
+                </div>
+            </div>
+
+            <!-- بطاقة الفيلم الثاني: Wednesday -->
+            <div class="movie-card">
+                <!-- صورة الفيلم مأخوذة من ملف top3.jpg -->
+                <img src="top3.jpg" alt="Wednesday">
+                <div class="movie-info">
+                    <h3>Wednesday</h3>
+                    <div class="movie-meta">
+                        <span>⭐ 8.4</span>
+                        <span data-ar="⏱ 118 دقيقة" data-en="⏱ 118 min">⏱ 118 دقيقة</span>
+                    </div>
+                    <!-- رابط صفحة تفاصيل الفيلم -->
+                    <a href="movie-details.html?id=top3" class="btn"
+                       data-ar="التفاصيل والحجز" data-en="Details & Booking">
+                        التفاصيل والحجز
+                    </a>
+                </div>
+            </div>
+
+            <!-- بطاقة الفيلم الثالث: Squid Game -->
+            <div class="movie-card">
+                <!-- صورة الفيلم مأخوذة من ملف top4.jpg -->
+                <img src="top4.jpg" alt="Squid Game">
+                <div class="movie-info">
+                    <h3>Squid Game</h3>
+                    <div class="movie-meta">
+                        <span>⭐ 8.5</span>
+                        <span data-ar="⏱ 135 دقيقة" data-en="⏱ 135 min">⏱ 135 دقيقة</span>
+                    </div>
+                    <!-- رابط صفحة تفاصيل الفيلم -->
+                    <a href="movie-details.html?id=top4" class="btn"
+                       data-ar="التفاصيل والحجز" data-en="Details & Booking">
+                        التفاصيل والحجز
+                    </a>
+                </div>
+            </div>
+
+            <!-- بطاقة الفيلم الرابع: Joker -->
+            <div class="movie-card">
+                <!-- صورة الفيلم مأخوذة من ملف top11.jpg -->
+                <img src="top11.jpg" alt="Joker">
+                <div class="movie-info">
+                    <h3>Joker</h3>
+                    <div class="movie-meta">
+                        <span>⭐ 8.4</span>
+                        <span data-ar="⏱ 122 دقيقة" data-en="⏱ 122 min">⏱ 122 دقيقة</span>
+                    </div>
+                    <!-- رابط صفحة تفاصيل الفيلم -->
+                    <a href="movie-details.html?id=top11" class="btn"
+                       data-ar="التفاصيل والحجز" data-en="Details & Booking">
+                        التفاصيل والحجز
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- بداية قسم الفيديو الخاص بموقع MOVIX -->
+    <!-- MOVIX Video Section -->
+    <section class="section">
+
+        <!-- عنوان قسم الفيديو باللغتين -->
+        <div class="section-header">
+            <h2 data-ar="اكتشف عالم MOVIX"
+                data-en="Discover MOVIX">
+                اكتشف عالم MOVIX
+            </h2>
+        </div>
+
+        <div class="movix-video-section">
+
+            <!-- وصف الفيديو الذي يظهر فوق مشغل الفيديو -->
+            <p data-ar="عيش أجواء السينما وشاهد الفيديو الخاص بنا"
+               data-en="Experience the cinema atmosphere and watch our video">
+                عيش أجواء السينما وشاهد الفيديو الخاص بنا
+            </p>
+
+            <!-- مشغل الفيديو، controls لإظهار أزرار التشغيل والإيقاف والصوت -->
+            <!-- preload=metadata لتحميل معلومات الفيديو قبل تشغيله -->
+            <video controls preload="metadata">
+
+                <!-- تحديد اسم ملف الفيديو وصيغته، ويجب أن يكون داخل مجلد الموقع -->
+                <source src="movix-video.mp4" type="video/mp4">
+
+                <!-- رسالة تظهر إذا كان المتصفح لا يدعم تشغيل الفيديو -->
+                متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+        </div>
+    </section>
+
+    <!-- بداية قسم المأكولات والمشروبات الموجود في الصفحة الرئيسية -->
+    <!-- Food Section -->
+    <section class="section" id="food-section">
+
+        <div class="section-header">
+
+            <!-- عنوان قسم المأكولات -->
+            <h2 data-ar="المأكولات والمشروبات" data-en="Food & Drinks">
+                المأكولات والمشروبات
+            </h2>
+
+            <!-- رابط ينقل المستخدم إلى صفحة المأكولات الكاملة -->
+            <a href="food.html"
+               data-ar="صفحة المأكولات ←" data-en="Food Page →">
+                صفحة المأكولات ←
+            </a>
+        </div>
+
+        <div class="home-food-showcase">
+
+            <!-- صورة رئيسية لقسم المأكولات مع نص توضيحي فوقها -->
+            <div class="home-food-hero">
+                <!-- صورة المأكولات المستخدمة في هذا القسم -->
+                <img src="food.jpg" alt="MOVIX Food">
+
+                <!-- النص الذي يظهر فوق صورة المأكولات -->
+                <div class="home-food-hero-overlay">
+                    <h2 data-ar="لا تكتمل المشاهدة بدون سناك!"
+                        data-en="No Movie Is Complete Without Snacks!">
+                        لا تكتمل المشاهدة بدون سناك!
+                    </h2>
+
+                    <p data-ar="اختاري أصنافك المفضلة واحسبي الإجمالي مباشرة من هنا، أو افتحي صفحة المأكولات الكاملة."
+                       data-en="Choose your favorite snacks and calculate your total here, or visit our full food page.">
+                        اختاري أصنافك المفضلة واحسبي الإجمالي مباشرة من هنا، أو افتحي صفحة المأكولات الكاملة.
+                    </p>
+                </div>
+            </div>
+
+            <!-- بداية قائمة الأصناف التي يستطيع المستخدم اختيارها -->
+            <div class="home-food-menu">
+
+                <div class="home-food-list">
+
+                    <!-- بطاقة الفشار وسعره وأزرار تحديد الكمية -->
+                    <div class="home-food-item">
+                        <div class="home-food-item-top">
+                            <div>
+                                <h3 data-ar="فشار طازج" data-en="Fresh Popcorn">فشار طازج</h3>
+                                <p data-ar="فشار ساخن ومقرمش محضر للعرض."
+                                   data-en="Fresh and crispy popcorn for your movie.">
+                                    فشار ساخن ومقرمش محضر للعرض.
+                                </p>
+                            </div>
+
+                            <!-- سعر الفشار هو 20 ريالاً -->
+                            <div class="home-food-price">20 <span data-ar="ريال" data-en="SAR">ريال</span></div>
+                        </div>
+
+                        <div class="home-food-qty">
+                            <!-- زر إنقاص كمية الفشار بمقدار واحد -->
+                            <button type="button" onclick="updateHomeFood('popcorn', -1)">-</button>
+
+                            <!-- هذا الرقم يعرض كمية الفشار المختارة -->
+                            <span id="qty-popcorn">0</span>
+
+                            <!-- زر زيادة كمية الفشار بمقدار واحد -->
+                            <button type="button" onclick="updateHomeFood('popcorn', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة البطاطس وسعرها وأزرار تحديد الكمية -->
+                    <div class="home-food-item">
+                        <div class="home-food-item-top">
+                            <div>
+                                <h3 data-ar="بطاطس مقرمشة" data-en="Crispy Fries">بطاطس مقرمشة</h3>
+                                <p data-ar="بطاطس ذهبية ساخنة بجانب الفيلم."
+                                   data-en="Hot golden fries to enjoy with your movie.">
+                                    بطاطس ذهبية ساخنة بجانب الفيلم.
+                                </p>
+                            </div>
+
+                            <!-- سعر البطاطس هو 15 ريالاً -->
+                            <div class="home-food-price">15 <span data-ar="ريال" data-en="SAR">ريال</span></div>
+                        </div>
+
+                        <div class="home-food-qty">
+                            <!-- زر إنقاص كمية البطاطس -->
+                            <button type="button" onclick="updateHomeFood('fries', -1)">-</button>
+
+                            <!-- هذا الرقم يعرض كمية البطاطس المختارة -->
+                            <span id="qty-fries">0</span>
+
+                            <!-- زر زيادة كمية البطاطس -->
+                            <button type="button" onclick="updateHomeFood('fries', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة المشروب الغازي وسعره وأزرار تحديد الكمية -->
+                    <div class="home-food-item">
+                        <div class="home-food-item-top">
+                            <div>
+                                <h3 data-ar="مشروب غازي" data-en="Soft Drink">مشروب غازي</h3>
+                                <p data-ar="مشروب بارد ومنعش أثناء المشاهدة."
+                                   data-en="A cold and refreshing drink while watching.">
+                                    مشروب بارد ومنعش أثناء المشاهدة.
+                                </p>
+                            </div>
+
+                            <!-- سعر المشروب الغازي هو 10 ريالات -->
+                            <div class="home-food-price">10 <span data-ar="ريال" data-en="SAR">ريال</span></div>
+                        </div>
+
+                        <div class="home-food-qty">
+                            <!-- زر إنقاص كمية المشروب -->
+                            <button type="button" onclick="updateHomeFood('soda', -1)">-</button>
+
+                            <!-- هذا الرقم يعرض كمية المشروبات المختارة -->
+                            <span id="qty-soda">0</span>
+
+                            <!-- زر زيادة كمية المشروب -->
+                            <button type="button" onclick="updateHomeFood('soda', 1)">+</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- الجزء الذي يعرض إجمالي قيمة الأصناف وأزرار الطلب -->
+                <div class="home-food-footer">
+
+                    <div class="home-food-total">
+                        <!-- عنوان الإجمالي -->
+                        <span data-ar="الإجمالي:" data-en="Total:">الإجمالي:</span>
+
+                        <!-- يظهر هنا المبلغ النهائي بعد حساب الكميات والأسعار -->
+                        <span id="homeFoodTotal">0 ريال</span>
+                    </div>
+
+                    <div class="home-food-actions">
+
+                        <!-- زر تأكيد الطلب ويشغل دالة confirmHomeFood -->
+                        <button type="button" class="home-food-confirm"
+                                onclick="confirmHomeFood()"
+                                data-ar="تأكيد الطلب" data-en="Confirm Order">
+                            تأكيد الطلب
+                        </button>
+
+                        <!-- رابط ينقل المستخدم إلى صفحة المأكولات -->
+                        <a href="food.html" class="btn btn-outline"
+                           data-ar="الانتقال لصفحة المأكولات"
+                           data-en="Go to Food Page">
+                            الانتقال لصفحة المأكولات
+                        </a>
+                    </div>
+                </div>
+
+                <!-- مربع تظهر فيه رسالة تأكيد الطلب أو تنبيه اختيار صنف -->
+                <div class="home-food-status" id="homeFoodStatus"></div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- بداية تذييل الموقع، ويحتوي على معلومات التواصل وحقوق الملكية -->
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <!-- عنوان قسم التواصل -->
+        <h3 data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h3>
+
+        <div class="footer-contact">
+
+            <!-- رابط واتساب باستخدام رقم الهاتف بصيغة دولية -->
+            <!-- 966 رمز المملكة العربية السعودية، ثم رقم الهاتف بدون الصفر الأول -->
+            <a class="whatsapp-link"
+               href="https://wa.me/966582883128"
+               target="_blank"
+               rel="noopener noreferrer">
+                <span data-ar="تواصل معنا عبر واتساب"
+                      data-en="Contact Us on WhatsApp">
+                    تواصل معنا عبر واتساب
+                </span>
+                | 0582883128
+            </a>
+
+            <!-- رابط البريد الإلكتروني، ويفتح تطبيق البريد عند الضغط عليه -->
+            <a href="mailto:Afnanm5088@gmail.com">
+                ✉ Afnanm5088@gmail.com
+            </a>
+
+        </div>
+
+        <!-- حقوق الملكية وسنة إنشاء الموقع مع توضيح أنه موقع تجريبي -->
+        <p class="footer-copy"
+           data-ar="©️ 2026 MOVIX Cinema - جميع الحقوق محفوظة | موقع حجز سينمائي تجريبي"
+           data-en="©️ 2026 MOVIX Cinema - All Rights Reserved | Demo Cinema Booking Website">
+            ©️ 2026 MOVIX Cinema - جميع الحقوق محفوظة | موقع حجز سينمائي تجريبي
+        </p>
+
+    </footer>
+
+    <!-- بداية أكواد JavaScript المسؤولة عن التفاعل داخل الصفحة -->
+    <script>
+
+        // نظام تغيير اللغة بين العربية والإنجليزية
+        // نبدأ بتحديد اللغة الحالية على أنها العربية
+        let currentLanguage = "ar";
+
+        // هذه الدالة تعمل عند الضغط على زر تغيير اللغة
+        function toggleLanguage() {
+
+            // إذا كانت اللغة عربية تتحول إلى إنجليزية، والعكس
+            currentLanguage = currentLanguage === "ar" ? "en" : "ar";
+
+            // تغيير اللغة المعلنة للصفحة حسب اختيار المستخدم
+            document.documentElement.lang = currentLanguage;
+
+            // تغيير اتجاه الصفحة: العربية من اليمين والإنجليزية من اليسار
+            document.documentElement.dir =
+                currentLanguage === "ar" ? "rtl" : "ltr";
+
+            // البحث عن جميع العناصر التي تحتوي على نص عربي ونص إنجليزي
+            document.querySelectorAll("[data-ar][data-en]").forEach(element => {
+
+                // عرض النص المناسب حسب اللغة المختارة
+                element.textContent =
+                    element.getAttribute("data-" + currentLanguage);
+
+            });
+
+            // تغيير النص الموجود على زر اللغة نفسه
+            document.getElementById("languageBtn").textContent =
+                currentLanguage === "ar" ? "English" : "العربية";
+
+            // تحديث عرض الإجمالي حتى تظهر العملة باللغة المختارة
+            updateHomeFoodTotal();
+        }
+
+        // بداية نظام سلة المأكولات
+        // نحدد سعر كل صنف والكمية الابتدائية له بصفر
+        const homeCart = {
+            popcorn: { price: 20, qty: 0 },
+            fries: { price: 15, qty: 0 },
+            soda: { price: 10, qty: 0 }
+        };
+
+        // دالة تحديث كمية الصنف عند الضغط على زر الزائد أو الناقص
+        function updateHomeFood(key, delta) {
+
+            // الحصول على بيانات الصنف المطلوب من السلة
+            const item = homeCart[key];
+
+            // إذا لم يكن الصنف موجوداً، نوقف تنفيذ الدالة
+            if (!item) return;
+
+            // زيادة أو إنقاص الكمية مع منع وصولها إلى رقم أقل من صفر
+            item.qty = Math.max(0, item.qty + delta);
+
+            // تحديث رقم الكمية الظاهر للمستخدم في الصفحة
+            document.getElementById("qty-" + key).textContent = item.qty;
+
+            // إعادة حساب الإجمالي بعد تغيير الكمية
+            updateHomeFoodTotal();
+        }
+
+        // دالة حساب المبلغ الإجمالي لجميع الأصناف المختارة
+        function updateHomeFoodTotal() {
+
+            // نبدأ الإجمالي من صفر
+            let total = 0;
+
+            // المرور على جميع الأصناف وضرب السعر في الكمية ثم جمع النتائج
+            Object.values(homeCart).forEach(item => {
+                total += item.qty * item.price;
+            });
+
+            // تحديد اسم العملة حسب لغة الموقع
+            const currency = currentLanguage === "ar" ? "ريال" : "SAR";
+
+            // عرض المبلغ النهائي مع اسم العملة داخل الصفحة
+            document.getElementById("homeFoodTotal").textContent =
+                total + " " + currency;
+        }
+
+        // بداية دالة تأكيد الطلب
+        // تعرض ملخص الأصناف التي اختارها المستخدم وإجمالي أسعارها
+        function confirmHomeFood() {
+
+            // تحديد مربع الرسالة الذي ستظهر فيه نتيجة الطلب
+            const statusBox = document.getElementById("homeFoodStatus");
+
+            // إنشاء قائمة فارغة لإضافة الأصناف المختارة إليها
+            const selected = [];
+
+            // إنشاء متغير لحساب إجمالي قيمة الطلب
+            let total = 0;
+
+            // المرور على الأصناف الموجودة في السلة
+            Object.entries(homeCart).forEach(([key, item]) => {
+
+                // نضيف الصنف إلى الطلب فقط إذا كانت كميته أكبر من صفر
+                if (item.qty > 0) {
+
+                    // تحديد اسم كل صنف حسب اللغة المختارة
+                    const names = {
+                        popcorn: currentLanguage === "ar" ? "فشار طازج" : "Fresh Popcorn",
+                        fries: currentLanguage === "ar" ? "بطاطس مقرمشة" : "Crispy Fries",
+                        soda: currentLanguage === "ar" ? "مشروب غازي" : "Soft Drink"
+                    };
+
+                    // إضافة اسم الصنف والكمية إلى قائمة الطلب
+                    selected.push(names[key] + " (" + item.qty + ")");
+
+                    // إضافة سعر الكمية المختارة إلى الإجمالي
+                    total += item.qty * item.price;
+                }
+            });
+
+            // إظهار مربع الرسالة بعد الضغط على زر تأكيد الطلب
+            statusBox.style.display = "block";
+
+            // التحقق من أن المستخدم اختار صنفاً واحداً على الأقل
+            if (selected.length === 0) {
+
+                // تغيير لون الرسالة إلى لون التنبيه
+                statusBox.style.backgroundColor = "#2c1114";
+                statusBox.style.borderColor = "#ff1e27";
+
+                // عرض تنبيه يطلب من المستخدم اختيار صنف
+                statusBox.textContent =
+                    currentLanguage === "ar"
+                    ? "اختاري صنفاً واحداً على الأقل قبل تأكيد الطلب."
+                    : "Please select at least one item before confirming your order.";
+
+                // إيقاف الدالة بعد عرض التنبيه
+                return;
+            }
+
+            // إذا تم اختيار أصناف، نعرض رسالة نجاح باللون الأخضر
+            statusBox.style.backgroundColor = "#122618";
+            statusBox.style.borderColor = "#2ecc71";
+
+            // عرض أسماء الأصناف والكميات والإجمالي النهائي
+            statusBox.textContent =
+                (currentLanguage === "ar" ? "تم تسجيل طلبك: " : "Your order: ") +
+                selected.join("، ") +
+                (currentLanguage === "ar" ? " — الإجمالي: " : " — Total: ") +
+                total + (currentLanguage === "ar" ? " ريال" : " SAR");
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIX - تفاصيل الفيلم</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <header class="navbar">
+        <a href="index.html" class="logo">MOVIX</a>
+        <nav class="nav-links">
+            <a href="index.html">الرئيسية</a>
+            <a href="movies.html">الأفلام</a>
+            <a href="booking.html">حجز التذاكر</a>
+        </nav>
+    </header>
+
+    <main class="details-container" id="movieDetailsContainer">
+        <!-- يتم تعبئة تفاصيل الفيلم ديناميكياً عبر JavaScript -->
+    </main>
+
+    <script src="Movies-data.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.getElementById("movieDetailsContainer");
+            const urlParams = new URLSearchParams(window.location.search);
+            // قراءة id الفيلم من الرابط أو اختيار أول فيلم كافتراضي للاختبار
+            const movieId = urlParams.get("id") || (typeof moviesData !== "undefined" && moviesData[0]?.id);
+
+            if (typeof moviesData === "undefined" || !movieId) {
+                container.innerHTML = `<p class="error-msg">تعذر تحميل بيانات الأفلام.</p>`;
+                return;
+            }
+
+            const movie = moviesData.find(item => item.id === movieId) || moviesData[0];
+
+            container.innerHTML = `
+                <div class="details-card">
+                    <div class="poster-box">
+                        <img src="${movie.image}" alt="${movie.title}" onerror="this.src='placeholder.jpg'">
+                    </div>
+                    <div class="info-box">
+                        <span class="category-badge">${movie.category.toUpperCase()}</span>
+                        <h1 class="movie-title">${movie.title}</h1>
+                        <div class="meta-row">
+                            <span class="rating-tag">★ ${movie.rating} / 10</span>
+                            <span class="duration-tag">⏱ ${movie.duration}</span>
+                        </div>
+                        <h3 class="section-label">قصة الفيلم</h3>
+                        <p class="movie-desc">${movie.desc}</p>
+                        <div class="action-buttons">
+                            <a href="booking.html?movieId=${encodeURIComponent(movie.id)}" class="btn-neon">احجز تذكرتك الآن</a>
+                            <a href="movies.html" class="btn-outline">العودة للأفلام</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

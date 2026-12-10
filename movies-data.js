@@ -1,0 +1,73 @@
+const moviesData = [
+    // قسم التوب (top1 - top14)
+    { id: "top1", title: "Shelby Company Limited", category: "top", image: "top1.jpg", rating: "8.8", duration: "125 دقيقة", desc: "في أجواء برمنغهام القاتمة، تتصاعد حدة الصراعات والنفوذ مع عائلة شيلبي وسط صفقات محفوفة بالمخاطر والولاء العائلي." },
+    { id: "top2", title: "Peaky Blinders", category: "top", image: "top2.jpg", rating: "8.9", duration: "130 دقيقة", desc: "عصابة شوارع نافذة توسع سلطتها بعد الحرب، حيث يتقاطع الطموح السياسي مع المواجهات العنيفة في كل خطوة." },
+    { id: "top3", title: "Wednesday", category: "top", image: "top3.jpg", rating: "8.4", duration: "118 دقيقة", desc: "فتاة ذات ذكاء حاد ونظرة قاتمة تخوض مغامرات غامضة وأحداثاً خارقة داخل أكاديمية نيفرمور المليئة بالأسرار." },
+    { id: "top4", title: "Squid Game: The Trials", category: "top", image: "top4.jpg", rating: "8.5", duration: "135 دقيقة", desc: "متسابقون يواجهون ألعاباً قاسية وتحديات نفسية حاسمة من أجل جائزة ضخمة لا يفوز فيها إلا شخص واحد." },
+    { id: "top5", title: "Harry Potter", category: "top", image: "top5.jpg", rating: "8.7", duration: "152 دقيقة", desc: "رحلة سحرية مفعمة بالغموض والصداقة والمواجهات الكبرى في عالم السحر والأساطير الخالدة." },
+    { id: "top6", title: "Maleficent: The Dark Fates", category: "top", image: "top6.jpg", rating: "8.0", duration: "119 دقيقة", desc: "تحالفات غير متوقعة ومعارك ملحمية تلوح في الأفق بينما تتشابك المصائر في عالم خيالي ساحر." },
+    { id: "top7", title: "Redemption", category: "top", image: "top7.jpg", rating: "8.2", duration: "122 دقيقة", desc: "مطاردات مشوقة وأسرار قديمة تطفو على السطح عندما يسعى رجل لاستعادة الحقيقة وإنقاذ من يحب." },
+    { id: "top8", title: "Titanic 2: The Return of Jack", category: "top", image: "top8.jpg", rating: "7.9", duration: "140 دقيقة", desc: "قصة عاطفية درامية مشوقة تتجدد فيها ذكريات الماضي والقدر في أجواء بحرية مؤثرة." },
+    { id: "top9", title: "The Adventures of Sherlock Holmes", category: "top", image: "top9.jpg", rating: "8.6", duration: "128 دقيقة", desc: "المحقق الأسطوري يفك ألغازاً معقدة في شوارع لندن الضبابية مستنداً إلى دقة الملاحظة والاستنتاج." },
+    { id: "top10", title: "Money Heist", category: "top", image: "top10.jpg", rating: "8.6", duration: "134 دقيقة", desc: "عملية سطو محكمة التخطيط يقودها عقل مدبر وسط توتر مستمر وحسابات دقيقة لكل ثانية." },
+    { id: "top11", title: "Joker", category: "top", image: "top11.jpg", rating: "8.4", duration: "122 دقيقة", desc: "رحلة نفسية مظلمة ومؤثرة تتبع تحول كوميدي مهمش في مدينة غوثام إلى رمز للفوضى والتمرد." },
+    { id: "top12", title: "Titanic", category: "top", image: "top12.jpg", rating: "8.5", duration: "194 دقيقة", desc: "قصة حب خالدة تولد على متن أضخم سفينة في العالم قبل أن تتحول الرحلة إلى مأساة تاريخية لا تُنسى." },
+    { id: "top13", title: "Cruella", category: "top", image: "top13.jpg", rating: "7.8", duration: "134 دقيقة", desc: "في لندن السبعينيات، تسعى مصممة أزياء طموحة ومتمردة لإثبات موهبتها وسط عالم الموضة القاسي والانتقام." },
+    { id: "top14", title: "Divergent", category: "top", image: "top14.jpg", rating: "7.6", duration: "139 دقيقة", desc: "في عالم مستقبلي مقسم إلى فصائل صارمة، تكتشف فتاة شابة أنها لا تنتمي لأي فئة مما يجعلها في خطر دائم." },
+
+    // قسم الأكشن (action1 - action10)
+    { id: "action1", title: "Escape from Alcatraz", category: "action", image: "action1.jpg", rating: "8.1", duration: "124 دقيقة", desc: "عملية هروب جريئة ومطاردات محفوفة بالمخاطر من سجن جزيرة ألكاتراز وسط حراسة مشددة ومواجهات لا ترحم." },
+    { id: "action2", title: "Wrath of Man 2", category: "action", image: "action2.jpg", rating: "7.9", duration: "119 دقيقة", desc: "انتقام دموي وحسابات قديمة تشتعل من جديد في قلب معركة شرسة يواجه فيها البطل خصوماً مدججين بالسلاح." },
+    { id: "action3", title: "Alcatraz Mission", category: "action", image: "action3.jpg", rating: "8.0", duration: "127 دقيقة", desc: "خطط محكمة ومواجهات جوية وبحرية متوترة لكشف أسرار أخطر سجن معزول في مواجهة خصوم لا يستهان بهم." },
+    { id: "action4", title: "Tomb Raider", category: "action", image: "action4.jpg", rating: "7.7", duration: "118 دقيقة", desc: "مغامرة أكشن واستكشاف في أعماق معابد قديمة وأفخاخ مميتة لكشف سر أسطوري يهدد مصير العالم." },
+    { id: "action5", title: "The Avengers", category: "action", image: "action5.jpg", rating: "8.6", duration: "143 دقيقة", desc: "نخبة من الأبطال الخارقين يتحدون في معركة ملحمية مدمرة لصد غزو يهدد كوكب الأرض بأكمله." },
+    { id: "action6", title: "Alpha", category: "action", image: "action6.jpg", rating: "7.5", duration: "96 دقيقة", desc: "صراع بقاء شرس في العصور الجليدية ينشأ فيه تحالف غير متوقع بين شاب وذئب بري في رحلة عودة محفوفة بالخطر." },
+    { id: "action7", title: "King Kong", category: "action", image: "action7.jpg", rating: "8.2", duration: "150 دقيقة", desc: "مغامرة ضخمة ومواجهات مذهلة بين غوريلا عملاقة وقوات عسكرية وطائرات في قلب مدينة صاخبة." },
+    { id: "action8", title: "Wolf of Sight", category: "action", image: "action8.jpg", rating: "7.6", duration: "115 دقيقة", desc: "محاربة جسورة برفقة ذئبها الأبيض تخوض معارك سيف ومغامرات ملحمية في أراضٍ قديمة غامضة." },
+    { id: "action9", title: "World War Z", category: "action", image: "action9.jpg", rating: "8.0", duration: "116 دقيقة", desc: "سباق محموم مع الزمن وسط انهيار المدن وانتشار وباء عالمي يتطلب قرارات حاسمة لإنقاذ البشرية." },
+    { id: "action10", title: "Donzela", category: "action", image: "action10.jpg", rating: "7.4", duration: "110 دقيقة", desc: "مواجهة نارية وبقاء على قيد الحياة تتطلب شجاعة ودقة عالية في قلب خطر يحيط بالبطلة من كل اتجاه." },
+
+    // قسم الكوميدي (comedy1 - comedy11)
+    { id: "comedy1", title: "Home Alone", category: "comedy", image: "comedy1.jpg", rating: "7.7", duration: "103 دقائق", desc: "طفل ذكي يُترك وحيداً في المنزل خلال العطلة فيضطر للدفاع عنه ضد لصين أخرقين بفخاخ طريفة ومواقف كوميدية لا تنتهي." },
+    { id: "comedy2", title: "Man vs Bee", category: "comedy", image: "comedy2.jpg", rating: "7.0", duration: "95 دقيقة", desc: "يجد رجل نفسه في حرب فوضوية ومضحكة داخل قصر فاخر ضد نحلة مزعجة تحول كل لحظة إلى كارثة كوميدية." },
+    { id: "comedy3", title: "Home Alone 2: Lost in New York", category: "comedy", image: "comedy3.jpg", rating: "6.9", duration: "120 دقيقة", desc: "تتكرر الفوضى الكوميدية عندما يضيع البطل في مدينة نيويورك ويصطدم مجدداً باللصين وسط مغامرات مليئة بالضحك." },
+    { id: "comedy4", title: "Mr. Bean's Holiday 2", category: "comedy", image: "comedy4.jpg", rating: "6.8", duration: "98 دقيقة", desc: "رحلة سياحية مليئة بسوء الفهم والمواقف الساخرة والطريفة في أجواء أوروبية ممتعة." },
+    { id: "comedy5", title: "Mr. Bean Series", category: "comedy", image: "comedy5.jpg", rating: "8.6", duration: "90 دقيقة", desc: "مواقف يومية بسيطة تتحول على يد مستر بين ودميته إلى سلسلة من المقالب الكوميدية العفوية والضحك المتواصل." },
+    { id: "comedy6", title: "Mr. Bean's Holiday", category: "comedy", image: "comedy6.jpg", rating: "6.4", duration: "90 دقيقة", desc: "يفوز برحلة إلى الجنوب فتقوده عفويته وسذاجته إلى سلسلة من المغامرات المضحكة واللقاءات غير المتوقعة." },
+    { id: "comedy7", title: "Home Alone 2: NYC", category: "comedy", image: "comedy7.jpg", rating: "7.0", duration: "120 دقيقة", desc: "بين معالم نيويورك وفنادقها الفخمة، يستعد طفل مشاغب لمواجهة ثنائي اللصوص بخطط أكثر جنوناً ومرحاً." },
+    { id: "comedy8", title: "Man vs. Baby", category: "comedy", image: "comedy8.jpg", rating: "7.2", duration: "92 دقيقة", desc: "مواجهة كوميدية غير متكافئة بين رجل يظن أن المهمة سهلة وبين طفل رضيع يقلب النظام رأساً على عقب." },
+    { id: "comedy9", title: "Baby's Day Out", category: "comedy", image: "comedy9.jpg", rating: "6.2", duration: "99 دقيقة", desc: "رضيع واسع الحيلة يتجول بحرية في شوارع المدينة بينما يلاحقه ثلاثة محتالين يتعرضون لأطرف المواقف والمقالب." },
+    { id: "comedy10", title: "How to Train Your Dragon", category: "comedy", image: "comedy10.jpg", rating: "8.1", duration: "98 دقيقة", desc: "صداقة غير مألوفة تجمع فتىً من الفايكنغ بتنين لطيف فتتغير نظرة القرية بأكملها وسط مغامرات مرحة ومشوقة." },
+    { id: "comedy11", title: "Jumanji: Welcome to the Jungle", category: "comedy", image: "comedy11.jpg", rating: "7.0", duration: "119 دقيقة", desc: "أربعة مراهقين ينجذبون إلى داخل لعبة فيديو غامضة ليجدوا أنفسهم في أجساد شخصيات مغامرة وسط أدغال مليئة بالمخاطر والمواقف الكوميدية." },
+
+    // قسم الكرتون (cartoon1 - cartoon10)
+    { id: "cartoon1", title: "Madagascar", category: "cartoon", image: "cartoon1.jpg", rating: "6.9", duration: "86 دقيقة", desc: "أربعة أصدقاء من حيوانات حديقة حيوان نيويورك يجدون أنفسهم فجأة في براري جزيرة مدغشقر الاستوائية وسط مغامرات مرحة ومواقف لا تُنسى." },
+    { id: "cartoon2", title: "Puss in Boots: The Last Wish", category: "cartoon", image: "cartoon2.jpg", rating: "7.8", duration: "102 دقيقة", desc: "مغامرة شيقة ومليئة بالمرح يخوضها القط ذو الحذاء للبحث عن نجمة الأمنيات بعد أن فقد ثمانية من أرواحه التسع." },
+    { id: "cartoon3", title: "The Grinch", category: "cartoon", image: "cartoon3.jpg", rating: "6.4", duration: "86 دقيقة", desc: "مخلوق أخضر ساخر ومنعزل يخطط لسرقة بهجة الأعياد من قرية مليئة بالحيوية قبل أن يكتشف المعنى الحقيقي للمشاركة والود." },
+    { id: "cartoon4", title: "Kung Fu Panda", category: "cartoon", image: "cartoon4.jpg", rating: "7.6", duration: "92 دقيقة", desc: "باندا كسول ومحب للطعام يجد نفسه مختاراً بشكل غير متوقع ليصبح محارب التنين ويدافع عن الوادي ضد خطر وشيك." },
+    { id: "cartoon5", title: "Up", category: "cartoon", image: "cartoon5.jpg", rating: "8.3", duration: "96 دقيقة", desc: "رجل مسن يربط منزله بآلاف البالونات الملونة منطلقاً في رحلة جوية مذهلة برفقة كشاف صغير نحو عوالم خيالية مؤثرة." },
+    { id: "cartoon6", title: "Tom and Jerry 2: Chrono Chaos", category: "cartoon", image: "cartoon6.jpg", rating: "6.8", duration: "94 دقيقة", desc: "مطاردات وفوضى لا تنتهي تجمع توم وجيري وسط رحلات وعصور مختلفة مليئة بالمقالب السريعة والضحك." },
+    { id: "cartoon7", title: "Shaun the Sheep", category: "cartoon", image: "cartoon7.jpg", rating: "7.3", duration: "85 دقيقة", desc: "خروف ذكي ومشاغب يقود قطيع المزرعة في مغامرات طريفة ومواقف ذكية مليئة بالمرح العائلي." },
+    { id: "cartoon8", title: "Toy Story 3", category: "cartoon", image: "cartoon8.jpg", rating: "8.3", duration: "103 دقائق", desc: "الألعاب تواجه مرحلة جديدة ومؤثرة عندما يكبر صاحبها وتبدأ رحلة هروب ومغامرة مليئة بالوفاء والصداقة." },
+    { id: "cartoon9", title: "Monsters University", category: "cartoon", image: "cartoon9.jpg", rating: "7.2", duration: "104 دقائق", desc: "يتنافس ثنائي غير متوقع داخل أروقة جامعة المرعبين لإثبات قدرتهما على إخافة الأطفال وسط تحديات ومواقف كوميدية ممتعة." },
+    { id: "cartoon10", title: "Ice Age", category: "cartoon", image: "cartoon10.jpg", rating: "7.5", duration: "81 دقيقة", desc: "رحلة بقاء ومغامرة دافئة تجمع ماموث وكسلان ونمراً سيفي الأنياب لإعادة طفل بشري إلى أهله وسط الثلوج والمخاطر." },
+
+    // قسم الدراما (drama1 - drama7)
+    { id: "drama1", title: "Taşacak Bu Deniz", category: "drama", image: "drama1.jpg", rating: "7.8", duration: "125 دقيقة", desc: "دراما عاطفية مشوقة تشتعل فيها المشاعر والصراعات أمام أمواج البحر العاتية، حيث تقف الشخصيات بين قرارات القلب وضغوط الواقع." },
+    { id: "drama2", title: "Uzak Şehir", category: "drama", image: "drama2.jpg", rating: "8.1", duration: "130 دقيقة", desc: "قصة درامية مشحونة بالتوتر والأسرار العائلية في مدينة بعيدة، تتقاطع فيها المصائر وتختبر العلاقات أمام تحديات قاسية." },
+    { id: "drama3", title: "Haysiyet", category: "drama", image: "drama3.jpg", rating: "7.6", duration: "118 دقيقة", desc: "دراما اجتماعية وإنسانية تتناول الكرامة والحب والاختيارات الصعبة وسط مواقف مؤثرة وصراعات بين الماضي والحاضر." },
+    { id: "drama4", title: "Erkenci Kuş", category: "drama", image: "drama4.jpg", rating: "7.9", duration: "122 دقيقة", desc: "قصة رومانسية درامية مفعمة بالحيوية والطاقة تنشأ داخل وكالة إعلانات صاخبة، حيث تلتقي الأحلام الطموحة بمواقف عاطفية غير متوقعة." },
+    { id: "drama5", title: "Anne Yarısı", category: "drama", image: "drama5.jpg", rating: "7.7", duration: "120 دقيقة", desc: "دراما عائلية مؤثرة تسلط الضوء على الأمومة والروابط الإنسانية المعقدة والأسرار التي تغير مجرى حياة الشخصيات." },
+    { id: "drama6", title: "Bambaşka Biri", category: "drama", image: "drama6.jpg", rating: "8.0", duration: "128 دقيقة", desc: "دراما مشوقة تجمع بين الغموض والعدالة والعاطفة، حين تصطدم حقائق مظلمة بقصة حب تختبر الثقة في كل منعطف." },
+    { id: "drama7", title: "Eşref Rüya Sezon 2", category: "drama", image: "drama7.jpg", rating: "8.2", duration: "132 دقيقة", desc: "في موسم جديد أكثر حدة وإثارة، تتصاعد المواجهات والقرارات المصيرية وسط أجواء غامضة وعلاقات معقدة لا تقبل المساومة." },
+
+    // قسم الرعب (horror1 - horror8)
+    { id: "horror1", title: "The Nun", category: "horror", image: "horror1.jpg", rating: "6.8", duration: "96 دقيقة", desc: "أجواء مظلمة ولعنة قديمة تتكشف داخل دير منعزل، حيث يواجه محققون وقوة روحية كياناً شيطانياً مرعباً يتربص بالجميع." },
+    { id: "horror2", title: "IT 3: Welcome to Derry", category: "horror", image: "horror2.jpg", rating: "7.4", duration: "124 دقيقة", desc: "كوابيس قديمة تعود للواجهة في بلدة ديري المظلمة، حيث يظهر المهرج المرعب مجدداً ليختبر شجاعة مجموعة جديدة في مواجهة الرعب." },
+    { id: "horror3", title: "Scream 7", category: "horror", image: "horror3.jpg", rating: "7.1", duration: "112 دقيقة", desc: "قاتل مقنع جديد يبدأ سلسلة مطاردات دموية وتهديدات غامضة تعيد الذعر إلى مجموعة من الضحايا وسط أسرار لا تُدفن." },
+    { id: "horror4", title: "The Conjuring", category: "horror", image: "horror4.jpg", rating: "8.2", duration: "112 دقيقة", desc: "عائلة تنتقل إلى منزل قديم مسكون بأحداث خارقة مرعبة فتستعين بخبيرين في الظواهر الخارقة لمواجهة كابوس يهدد حياتهم." },
+    { id: "horror5", title: "SAW XI", category: "horror", image: "horror5.jpg", rating: "7.2", duration: "108 دقيقة", desc: "ألعاب نفسية قاسية وفخاخ مميتة تُفرض على أشخاص يجدون أنفسهم مضطرين لاتخاذ قرارات مؤلمة للبقاء على قيد الحياة." },
+    { id: "horror6", title: "The Nun: Dark Night", category: "horror", image: "horror6.jpg", rating: "7.0", duration: "101 دقيقة", desc: "تحت ضوء القمر وظلال الأشجار الموحشة، تتصاعد حدة الرعب والظواهر الغامضة داخل قصر قديم يخفي وراءه خطراً مميتاً." },
+    { id: "horror7", title: "Cult of Chucky", category: "horror", image: "horror7.jpg", rating: "6.6", duration: "91 دقيقة", desc: "دمية مسكونة بروح شريرة تعود بثوب أكثر دموية ومكراً داخل مصحة مغلقة لتقلب حياة الجميع إلى جحيم لا مهرب منه." },
+    { id: "horror8", title: "Scream VI", category: "horror", image: "horror8.jpg", rating: "7.3", duration: "122 دقيقة", desc: "وسط شوارع المدينة الصاخبة والظلال الليلية، يواصل القاتل المقنع مطاردته المرعبة في مواجهة يزداد فيها التوتر والخطر في كل زاوية." }
+];

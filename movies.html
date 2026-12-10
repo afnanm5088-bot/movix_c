@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIX Cinema | جميع الأفلام</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+            background-color: #0a0a0a;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #ff1e27;
+        }
+        .search-input {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #ff1e27;
+            background-color: #000000;
+            color: #ffffff;
+            width: 280px;
+            font-size: 15px;
+        }
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 8px 18px;
+            border-radius: 6px;
+            border: 1px solid #ff1e27;
+            background-color: #000000;
+            color: #ffffff;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background-color: #ff1e27;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="logo.jpg" alt="MOVIX Logo"></a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="movies.html" class="active">جميع الأفلام</a></li>
+                <li><a href="movies.html?cat=action">أكشن ودراما</a></li>
+                <li><a href="movies.html?cat=comedy">كوميديا ورعب</a></li>
+                <li><a href="movies.html?cat=cartoon">كرتون والأشهر</a></li>
+                <li><a href="booking.html">حجز التذاكر</a></li>
+                <li><a href="booking.html">حسابي وتذاكري</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>جميع الأفلام المعروضة</h2>
+        </div>
+
+        <!-- شريط البحث والتصفية -->
+        <div class="filter-bar">
+            <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن اسم الفيلم...">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterCategory('all', this)">الكل</button>
+                <button class="filter-btn" onclick="filterCategory('top', this)">الأشهر (Top)</button>
+                <button class="filter-btn" onclick="filterCategory('action', this)">أكشن</button>
+                <button class="filter-btn" onclick="filterCategory('drama', this)">دراما</button>
+                <button class="filter-btn" onclick="filterCategory('comedy', this)">كوميدي</button>
+                <button class="filter-btn" onclick="filterCategory('cartoon', this)">كرتون</button>
+                <button class="filter-btn" onclick="filterCategory('horror', this)">رعب</button>
+            </div>
+        </div>
+
+        <!-- شبكة عرض الأفلام -->
+        <div class="movies-grid" id="allMoviesGrid"></div>
+    </section>
+
+    <footer>
+        <p>©️ 2026 MOVIX Cinema - جميع الحقوق محفوظة | موقع حجز سينمائي تجريبي</p>
+    </footer>
+
+    <script src="Movies-data.js"></script>
+    <script>
+        const grid = document.getElementById('allMoviesGrid');
+        const searchInput = document.getElementById('searchInput');
+        let currentCategory = 'all';
+
+        function displayMovies(list) {
+            grid.innerHTML = '';
+            if (list.length === 0) {
+                grid.innerHTML = '<p style="color:#ffffff;">لا توجد أفلام مطابقة للبحث حالياً.</p>';
+                return;
+            }
+            list.forEach(movie => {
+                grid.innerHTML += `
+                    <div class="movie-card">
+                        <img src="${movie.image}" alt="${movie.title}">
+                        <div class="movie-info">
+                            <h3>${movie.title}</h3>
+                            <p class="movie-desc">${movie.desc}</p>
+                            <div class="movie-meta">
+                                <span>⭐ ${movie.rating}</span>
+                                <span>⏱ ${movie.duration}</span>
+                            </div>
+                            <a href="movie-details.html?id=${movie.id}" class="btn">التفاصيل والحجز</a>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterCategory(category, btn) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const text = searchInput.value.toLowerCase();
+            const filtered = moviesData.filter(m => {
+                const matchCat = currentCategory === 'all' || m.category === currentCategory;
+                const matchText = m.title.toLowerCase().includes(text) || m.desc.includes(text);
+                return matchCat && matchText;
+            });
+            displayMovies(filtered);
+        }
+
+        const urlCat = new URLSearchParams(window.location.search).get('cat');
+        if (urlCat) {
+            const targetBtn = Array.from(document.querySelectorAll('.filter-btn'))
+                .find(b => b.getAttribute('onclick')?.includes(`'${urlCat}'`));
+            if (targetBtn) {
+                filterCategory(urlCat, targetBtn);
+            } else {
+                displayMovies(moviesData);
+            }
+        } else {
+            displayMovies(moviesData);
+        }
+
+        searchInput.addEventListener('input', applyFilters);
+    </script>
+
+</body>
+</html>

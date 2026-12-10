@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIX | Our Locations</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .locations-section {
+            padding: 60px 20px;
+            text-align: center;
+            min-height: 70vh;
+        }
+
+        .locations-section h1 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .locations-section p {
+            color: #bbb;
+            margin-bottom: 35px;
+        }
+
+        .locations-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .location-card {
+            background: #111;
+            border: 1px solid #ff1e27;
+            border-radius: 12px;
+            padding: 30px 20px;
+            transition: .3s;
+        }
+
+        .location-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 5px 20px rgba(255, 30, 39, .2);
+        }
+
+        .location-card h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .location-card a {
+            display: inline-block;
+            background: #ff1e27;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .location-card a:hover {
+            background: #cc1018;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.jpg" alt="MOVIX Logo">
+            </a>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="movies.html">جميع الأفلام</a></li>
+                <li><a href="food.html">مأكولات</a></li>
+                <li><a href="booking.html">حجز التذاكر</a></li>
+                <li><a href="booking.html">حسابي وتذاكري</a></li>
+                <li><a href="website.html" class="active">الموقع</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="locations-section">
+
+        <h1>مواقع MOVIX</h1>
+
+        <p>اختاري الموقع واضغطي على الزر لعرضه على خرائط Google</p>
+
+        <div class="locations-container">
+
+            <div class="location-card">
+                <h2>الموقع الأول</h2>
+                <a href="https://maps.app.goo.gl/yU6dqjyb8ySwgcNz5?g_st=ic"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    عرض الموقع
+                </a>
+            </div>
+
+            <div class="location-card">
+                <h2>الموقع الثاني</h2>
+                <a href="https://maps.app.goo.gl/SmxjEhrDHPRNuerb9?g_st=ic"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    عرض الموقع
+                </a>
+            </div>
+
+            <div class="location-card">
+                <h2>الموقع الثالث</h2>
+                <a href="https://maps.app.goo.gl/VycAG2rzV42KzZr29?g_st=ic"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    عرض الموقع
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

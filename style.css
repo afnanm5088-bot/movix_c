@@ -1,0 +1,770 @@
+/* =========================================
+   التنسيق العام للموقع
+   ========================================= */
+
+/* تطبيق هذه الإعدادات على جميع عناصر الموقع */
+* {
+    margin: 0; /* إزالة الهوامش الافتراضية */
+    padding: 0; /* إزالة المسافات الداخلية الافتراضية */
+    box-sizing: border-box; /* احتساب الحواف والمسافات ضمن حجم العنصر */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* تحديد نوع الخط */
+}
+
+/* تنسيق الصفحة بالكامل */
+body {
+    background-color: #000000; /* جعل خلفية الموقع باللون الأسود */
+    color: #ffffff; /* جعل لون النصوص أبيض */
+    direction: rtl; /* جعل اتجاه الكتابة من اليمين إلى اليسار */
+    line-height: 1.6; /* تحديد المسافة بين أسطر النص */
+}
+
+/* =========================================
+   الشريط العلوي Header
+   ========================================= */
+
+/* تنسيق الشريط العلوي الذي يحتوي على الشعار والقائمة */
+header {
+    background-color: #000000; /* لون خلفية الشريط */
+    padding: 15px 5%; /* تحديد المسافة الداخلية */
+    display: flex; /* ترتيب العناصر بجانب بعضها */
+    justify-content: space-between; /* توزيع العناصر بين الطرفين */
+    align-items: center; /* محاذاة العناصر عمودياً في المنتصف */
+    position: sticky; /* تثبيت الشريط أثناء التمرير */
+    top: 0; /* تحديد موقع التثبيت أعلى الصفحة */
+    z-index: 1000; /* إبقاء الشريط فوق بقية العناصر */
+    border-bottom: 2px solid #ff1e27; /* إضافة خط أحمر أسفل الشريط */
+}
+
+/* تحديد حجم صورة شعار MOVIX */
+.logo img {
+    height: 50px; /* ارتفاع الشعار */
+    border-radius: 6px; /* تدوير زوايا الشعار */
+}
+
+/* تنسيق القائمة الرئيسية */
+nav ul {
+    list-style: none; /* إزالة النقاط من القائمة */
+    display: flex; /* عرض عناصر القائمة بجانب بعضها */
+    gap: 18px; /* تحديد المسافة بين الروابط */
+    flex-wrap: wrap; /* السماح بنزول العناصر لسطر جديد عند الحاجة */
+}
+
+/* تنسيق الروابط الموجودة في القائمة */
+nav a {
+    color: #ffffff; /* لون الروابط أبيض */
+    text-decoration: none; /* إزالة الخط الموجود أسفل الرابط */
+    font-size: 15px; /* تحديد حجم الخط */
+    font-weight: 500; /* تحديد سماكة الخط */
+    transition: 0.3s; /* جعل تغير اللون تدريجياً */
+}
+
+/* تغيير لون الرابط عند المرور عليه أو عند تفعيله */
+nav a:hover, nav a.active {
+    color: #ff1e27; /* اللون الأحمر */
+}
+
+/* =========================================
+   البانر الرئيسي Hero
+   ========================================= */
+
+/* تنسيق واجهة الترحيب الرئيسية */
+.hero {
+    height: 75vh; /* تحديد ارتفاع البانر بنسبة من ارتفاع الشاشة */
+    background: linear-gradient(to top, #000000 10%, rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, 0.85) 100%),
+                url('hero.jpg') center/cover no-repeat; /* إضافة صورة الخلفية مع طبقة تدرج داكنة */
+    display: flex; /* استخدام Flex لترتيب المحتوى */
+    align-items: center; /* وضع المحتوى في منتصف البانر عمودياً */
+    padding: 0 8%; /* تحديد المسافة من جانبي البانر */
+}
+
+/* تحديد أقصى عرض للنصوص داخل البانر */
+.hero-content {
+    max-width: 600px; /* منع النص من التمدد بعرض كبير */
+}
+
+/* تنسيق العنوان الرئيسي في البانر */
+.hero-content h1 {
+    font-size: 46px; /* حجم العنوان */
+    margin-bottom: 15px; /* المسافة أسفل العنوان */
+    color: #ffffff; /* لون العنوان أبيض */
+}
+
+/* تمييز كلمة MOVIX داخل العنوان */
+.hero-content h1 span {
+    color: #ff1e27; /* جعل الكلمة باللون الأحمر */
+}
+
+/* تنسيق الوصف الموجود تحت العنوان */
+.hero-content p {
+    font-size: 18px; /* حجم النص */
+    color: #ffffff; /* لون النص أبيض */
+    margin-bottom: 25px; /* المسافة أسفل الوصف */
+}
+
+/* التنسيق الأساسي للأزرار والروابط التي تظهر كأزرار */
+.btn {
+    display: inline-block; /* السماح بتحديد المساحة الداخلية للزر */
+    background-color: #ff1e27; /* خلفية الزر حمراء */
+    color: #ffffff; /* لون الكتابة أبيض */
+    padding: 12px 28px; /* المساحة الداخلية للزر */
+    border-radius: 8px; /* تدوير زوايا الزر */
+    text-decoration: none; /* إزالة الخط أسفل الرابط */
+    font-weight: bold; /* جعل الخط عريضاً */
+    transition: 0.3s; /* إضافة تأثير تدريجي */
+    border: none; /* إزالة الحدود */
+    cursor: pointer; /* تغيير شكل المؤشر عند المرور */
+}
+
+/* التأثير الذي يظهر عند المرور على الزر */
+.btn:hover {
+    background-color: #c81018; /* تغيير لون خلفية الزر */
+    transform: translateY(-2px); /* رفع الزر قليلاً للأعلى */
+}
+
+/* تنسيق الزر ذي الخلفية الشفافة والحد الأحمر */
+.btn-outline {
+    background-color: #000000; /* خلفية سوداء */
+    border: 2px solid #ff1e27; /* إطار أحمر */
+    color: #ffffff; /* لون النص أبيض */
+    margin-right: 10px; /* إضافة مسافة من الجهة اليمنى */
+}
+
+/* تغيير خلفية الزر عند المرور عليه */
+.btn-outline:hover {
+    background-color: #ff1e27; /* تحويل الخلفية إلى الأحمر */
+}
+
+/* =========================================
+   الأقسام العامة Section
+   ========================================= */
+
+/* تحديد المسافات الداخلية لجميع الأقسام العامة */
+.section {
+    padding: 60px 8%; /* مسافة أعلى وأسفل ويمين ويسار */
+}
+
+/* تنسيق عنوان كل قسم */
+.section-header {
+    display: flex; /* ترتيب العنوان والرابط بجانب بعضهما */
+    justify-content: space-between; /* توزيع العناصر بين الطرفين */
+    align-items: center; /* محاذاة العناصر في المنتصف */
+    margin-bottom: 30px; /* المسافة أسفل العنوان */
+    border-right: 4px solid #ff1e27; /* إضافة خط أحمر بجانب العنوان */
+    padding-right: 15px; /* مسافة بين الخط والنص */
+}
+
+/* تنسيق العناوين داخل الأقسام */
+.section-header h2 {
+    font-size: 28px; /* حجم العنوان */
+    color: #ffffff; /* لون العنوان أبيض */
+}
+
+/* تنسيق رابط عرض جميع العناصر */
+.section-header a {
+    color: #ff1e27; /* لون الرابط أحمر */
+    text-decoration: none; /* إزالة الخط أسفل الرابط */
+    font-weight: bold; /* جعل الخط عريضاً */
+}
+
+/* =========================================
+   شبكة الأفلام Movies Grid
+   ========================================= */
+
+/* ترتيب بطاقات الأفلام في شبكة */
+.movies-grid {
+    display: grid; /* استخدام نظام الشبكة */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* تحديد حجم البطاقات وتوزيعها تلقائياً */
+    gap: 25px; /* المسافة بين بطاقات الأفلام */
+}
+
+/* تنسيق البطاقة الخاصة بكل فيلم */
+.movie-card {
+    background-color: #0a0a0a; /* خلفية البطاقة */
+    border-radius: 12px; /* تدوير زوايا البطاقة */
+    overflow: hidden; /* إخفاء أي محتوى يتجاوز حدود البطاقة */
+    transition: 0.3s; /* إضافة تأثير عند المرور */
+    border: 1px solid #330000; /* إضافة إطار داكن مائل للأحمر */
+}
+
+/* إضافة تأثير عند مرور المؤشر على بطاقة الفيلم */
+.movie-card:hover {
+    transform: translateY(-8px); /* رفع البطاقة للأعلى */
+    border-color: #ff1e27; /* تغيير لون الإطار إلى الأحمر */
+    box-shadow: 0 6px 20px rgba(255, 30, 39, 0.25); /* إضافة ظل أحمر حول البطاقة */
+}
+
+/* تنسيق صور الأفلام */
+.movie-card img {
+    width: 100%; /* جعل الصورة بعرض البطاقة بالكامل */
+    height: 310px; /* تحديد ارتفاع الصورة */
+    object-fit: cover; /* ملء المساحة مع المحافظة على تناسب الصورة */
+}
+
+/* تحديد المسافة الداخلية لمعلومات الفيلم */
+.movie-info {
+    padding: 15px; /* إضافة مساحة حول المعلومات */
+}
+
+/* تنسيق اسم الفيلم */
+.movie-info h3 {
+    font-size: 18px; /* حجم اسم الفيلم */
+    margin-bottom: 8px; /* المسافة أسفل الاسم */
+    color: #ffffff; /* لون الاسم أبيض */
+}
+
+/* وصف الفيلم وتفاصيله باللون الأبيض */
+.movie-desc,
+.movie-info p {
+    color: #ffffff; /* لون الوصف أبيض */
+    font-size: 14px; /* حجم الخط */
+    margin-bottom: 10px; /* المسافة أسفل الوصف */
+}
+
+/* ترتيب تقييم الفيلم ومدته */
+.movie-meta {
+    display: flex; /* وضع التقييم والمدة بجانب بعضهما */
+    justify-content: space-between; /* توزيع المعلومات */
+    color: #ffffff; /* لون المعلومات أبيض */
+    font-size: 13px; /* حجم الخط */
+    margin-bottom: 12px; /* المسافة أسفل المعلومات */
+}
+
+/* جعل زر تفاصيل الفيلم بعرض البطاقة */
+.movie-info .btn {
+    width: 100%; /* عرض الزر بالكامل */
+    text-align: center; /* توسيط النص */
+    padding: 9px; /* المسافة الداخلية */
+    font-size: 14px; /* حجم النص */
+}
+
+/* =========================================
+   قسم المأكولات Food
+   ========================================= */
+
+/* تنسيق البانر الخاص بالمأكولات */
+.food-banner {
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.5)),
+                url('food.jpg') center/cover no-repeat; /* إضافة صورة المأكولات مع طبقة داكنة */
+    border-radius: 16px; /* تدوير زوايا البانر */
+    padding: 50px; /* المسافة الداخلية */
+    display: flex; /* ترتيب المحتوى بجانب بعضه */
+    justify-content: space-between; /* توزيع العناصر */
+    align-items: center; /* محاذاة العناصر عمودياً */
+    flex-wrap: wrap; /* السماح بانتقال العناصر لسطر جديد */
+    gap: 20px; /* المسافة بين العناصر */
+    border: 1px solid #ff1e27; /* إطار أحمر حول البانر */
+}
+
+/* تحديد أقصى عرض للنص الموجود في قسم المأكولات */
+.food-text {
+    max-width: 500px; /* تحديد عرض النص */
+}
+
+/* تنسيق عنوان قسم المأكولات */
+.food-text h2 {
+    font-size: 32px; /* حجم العنوان */
+    margin-bottom: 10px; /* المسافة أسفل العنوان */
+    color: #ffffff; /* لون العنوان أبيض */
+}
+
+/* تنسيق وصف قسم المأكولات */
+.food-text p {
+    color: #ffffff; /* لون الوصف أبيض */
+    margin-bottom: 20px; /* المسافة أسفل الوصف */
+}
+
+/* =========================================
+   الفوتر Footer
+   ========================================= */
+
+/* تنسيق الجزء السفلي من الموقع */
+footer {
+    background-color: #000000; /* خلفية سوداء */
+    text-align: center; /* توسيط النصوص */
+    padding: 30px 5%; /* تحديد المسافات الداخلية */
+    border-top: 2px solid #ff1e27; /* خط أحمر أعلى الفوتر */
+    color: #ffffff; /* لون النص أبيض */
+    font-size: 14px; /* حجم الخط */
+    margin-top: 50px; /* مسافة أعلى الفوتر */
+}
+
+/* =========================================
+   صفحة تفاصيل الفيلم وحجز التذاكر
+   ========================================= */
+
+/* تنسيق الخلفية والألوان العامة للصفحات ذات الثيم الداكن */
+.dark-theme {
+    background-color: #000000; /* خلفية سوداء */
+    color: #ffffff; /* لون النص أبيض */
+    font-family: system-ui, -apple-system, sans-serif; /* تحديد نوع الخط */
+    margin: 0; /* إزالة الهوامش */
+}
+
+/* تنسيق شريط التنقل الخاص بهذه الصفحات */
+.navbar {
+    display: flex; /* ترتيب العناصر بجانب بعضها */
+    justify-content: space-between; /* توزيع العناصر بين الطرفين */
+    align-items: center; /* محاذاة العناصر في المنتصف */
+    padding: 18px 5%; /* المسافات الداخلية */
+    background-color: #0a0a0a; /* خلفية داكنة */
+    border-bottom: 1px solid rgba(255, 30, 39, 0.35); /* خط أحمر شفاف أسفل الشريط */
+}
+
+/* تنسيق اسم أو شعار MOVIX النصي */
+.logo {
+    color: #ff1e27; /* لون الشعار أحمر */
+    font-size: 1.7rem; /* حجم الخط */
+    font-weight: 800; /* سماكة الخط */
+    text-decoration: none; /* إزالة الخط أسفل الرابط */
+    letter-spacing: 1px; /* المسافة بين الحروف */
+}
+
+/* تنسيق روابط شريط التنقل */
+.nav-links a {
+    color: #ffffff; /* لون الروابط أبيض */
+    text-decoration: none; /* إزالة الخط أسفل الرابط */
+    margin-right: 22px; /* المسافة بين الروابط */
+    font-weight: 600; /* سماكة الخط */
+    transition: color 0.25s ease; /* تأثير تدريجي لتغيير اللون */
+}
+
+/* تغيير لون الرابط عند المرور عليه أو تفعيله */
+.nav-links a:hover,
+.nav-links a.active {
+    color: #ff1e27; /* اللون الأحمر */
+}
+
+/* تحديد عرض وموقع حاوية تفاصيل الفيلم والحجز */
+.details-container,
+.booking-container {
+    max-width: 1150px; /* أقصى عرض للحاوية */
+    margin: 40px auto; /* توسيط الحاوية وإضافة مسافة أعلى وأسفل */
+    padding: 0 20px; /* مسافة داخلية من الجانبين */
+}
+
+/* تنسيق البطاقة التي تجمع صورة الفيلم ومعلوماته */
+.details-card {
+    display: grid; /* استخدام نظام الشبكة */
+    grid-template-columns: 320px 1fr; /* تخصيص عمود للصورة وعمود للمعلومات */
+    gap: 36px; /* المسافة بين العمودين */
+    background-color: #0d0d0d; /* خلفية البطاقة */
+    border: 1px solid rgba(255, 30, 39, 0.3); /* إطار أحمر شفاف */
+    border-radius: 16px; /* تدوير الزوايا */
+    padding: 28px; /* المسافة الداخلية */
+    align-items: start; /* محاذاة المحتوى إلى الأعلى */
+}
+
+/* تنسيق صورة الفيلم داخل صفحة التفاصيل */
+.poster-box img {
+    width: 100%; /* عرض الصورة بالكامل */
+    border-radius: 12px; /* تدوير زوايا الصورة */
+    display: block; /* عرض الصورة كعنصر مستقل */
+    box-shadow: 0 10px 30px rgba(255, 30, 39, 0.18); /* إضافة ظل للصورة */
+}
+
+/* تنسيق التصنيف الذي يظهر على شكل شارة */
+.category-badge {
+    display: inline-block; /* جعل الشارة تأخذ حجم محتواها */
+    background-color: rgba(255, 30, 39, 0.15); /* خلفية حمراء شفافة */
+    color: #ff1e27; /* لون النص أحمر */
+    border: 1px solid #ff1e27; /* إطار أحمر */
+    padding: 4px 12px; /* المسافة الداخلية */
+    border-radius: 999px; /* جعل الحواف دائرية */
+    font-size: 0.85rem; /* حجم النص */
+    font-weight: 700; /* سماكة النص */
+}
+
+/* تنسيق عنوان الفيلم في صفحة التفاصيل */
+.movie-title {
+    color: #ffffff; /* لون العنوان أبيض */
+    font-size: 2.2rem; /* حجم العنوان */
+    margin: 12px 0; /* المسافة حول العنوان */
+}
+
+/* ترتيب المعلومات مثل التقييم والمدة */
+.meta-row {
+    display: flex; /* ترتيب العناصر بجانب بعضها */
+    gap: 16px; /* المسافة بين العناصر */
+    margin-bottom: 20px; /* المسافة أسفل المعلومات */
+    color: #ffffff; /* لون النص أبيض */
+    font-weight: 600; /* سماكة الخط */
+}
+
+/* تنسيق العناوين الصغيرة داخل صفحة التفاصيل */
+.section-label {
+    color: #ff1e27; /* اللون الأحمر */
+    margin-bottom: 8px; /* المسافة أسفل العنوان */
+}
+
+/* تنسيق وصف الفيلم */
+.movie-desc {
+    color: #ffffff; /* لون الوصف أبيض */
+    line-height: 1.8; /* المسافة بين أسطر الوصف */
+    font-size: 1.05rem; /* حجم النص */
+    margin-bottom: 28px; /* المسافة أسفل الوصف */
+}
+
+/* ترتيب أزرار الإجراءات مثل الحجز والعودة */
+.action-buttons {
+    display: flex; /* وضع الأزرار بجانب بعضها */
+    gap: 14px; /* المسافة بين الأزرار */
+    flex-wrap: wrap; /* السماح بنزول الأزرار لسطر جديد */
+}
+
+/* تنسيق الزر الأحمر ذي التأثير المضيء */
+.btn-neon {
+    background-color: #ff1e27; /* خلفية حمراء */
+    color: #ffffff; /* نص أبيض */
+    border: none; /* إزالة الإطار */
+    padding: 13px 26px; /* المساحة الداخلية */
+    border-radius: 10px; /* تدوير الزوايا */
+    font-weight: 700; /* سماكة النص */
+    text-decoration: none; /* إزالة الخط أسفل الرابط */
+    cursor: pointer; /* إظهار مؤشر الضغط */
+    box-shadow: 0 0 18px rgba(255, 30, 39, 0.45); /* تأثير إضاءة حول الزر */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* تأثير الحركة والإضاءة */
+}
+
+/* التأثير عند المرور على الزر المضيء */
+.btn-neon:hover {
+    transform: translateY(-2px); /* رفع الزر قليلاً */
+    box-shadow: 0 0 26px rgba(255, 30, 39, 0.75); /* زيادة قوة الإضاءة */
+}
+
+/* تنسيق الزر ذي الخلفية الشفافة والإطار الأبيض */
+.btn-outline {
+    background-color: transparent; /* خلفية شفافة */
+    color: #ffffff; /* لون النص أبيض */
+    border: 1px solid #ffffff; /* إطار أبيض */
+    padding: 12px 22px; /* المسافة الداخلية */
+    border-radius: 10px; /* تدوير الزوايا */
+    font-weight: 600; /* سماكة الخط */
+    text-decoration: none; /* إزالة الخط أسفل الرابط */
+}
+
+/* تنسيق العنوان الرئيسي لصفحة الحجز */
+.page-heading {
+    color: #ffffff; /* لون العنوان أبيض */
+    margin-bottom: 24px; /* المسافة أسفل العنوان */
+    border-right: 4px solid #ff1e27; /* خط أحمر بجانب العنوان */
+    padding-right: 14px; /* مسافة بين الخط والعنوان */
+}
+
+/* تقسيم صفحة الحجز إلى قسم النموذج وقسم ملخص الحجز */
+.booking-grid {
+    display: grid; /* استخدام نظام الشبكة */
+    grid-template-columns: 1.4fr 1fr; /* جعل النموذج أعرض من الملخص */
+    gap: 28px; /* المسافة بين القسمين */
+    align-items: start; /* محاذاة القسمين إلى الأعلى */
+}
+
+/* تنسيق بطاقة نموذج الحجز وبطاقة ملخص الحجز */
+.booking-form-card,
+.summary-card {
+    background-color: #0d0d0d; /* خلفية داكنة */
+    border: 1px solid rgba(255, 30, 39, 0.28); /* إطار أحمر شفاف */
+    border-radius: 16px; /* تدوير الزوايا */
+    padding: 24px; /* المسافة الداخلية */
+}
+
+/* تحديد المسافة أسفل كل مجموعة من حقول النموذج */
+.form-group {
+    margin-bottom: 20px; /* المسافة بين الحقول */
+}
+
+/* تنسيق أسماء الحقول في نموذج الحجز */
+.form-group label {
+    display: block; /* جعل اسم الحقل في سطر مستقل */
+    color: #ffffff; /* لون النص أبيض */
+    margin-bottom: 8px; /* المسافة أسفل اسم الحقل */
+    font-weight: 600; /* سماكة الخط */
+}
+
+/* ترتيب حقلي النموذج في عمودين */
+.form-row {
+    display: grid; /* استخدام نظام الشبكة */
+    grid-template-columns: 1fr 1fr; /* تقسيم المساحة إلى عمودين متساويين */
+    gap: 16px; /* المسافة بين العمودين */
+}
+
+/* تنسيق خانات إدخال البيانات */
+.dark-input {
+    width: 100%; /* جعل الحقل بعرض المساحة المتاحة */
+    padding: 11px 14px; /* المسافة الداخلية */
+    background-color: #161616; /* خلفية الحقل */
+    color: #ffffff; /* لون النص المكتوب */
+    border: 1px solid #333333; /* إطار رمادي داكن */
+    border-radius: 8px; /* تدوير الزوايا */
+    box-sizing: border-box; /* احتساب الحواف ضمن الحجم */
+}
+
+/* تغيير إطار حقل الإدخال عند اختياره */
+.dark-input:focus {
+    outline: none; /* إزالة الإطار الافتراضي للمتصفح */
+    border-color: #ff1e27; /* جعل الإطار أحمر */
+}
+
+/* تنسيق شريط الشاشة الذي يظهر فوق مقاعد السينما */
+.screen-bar {
+    text-align: center; /* توسيط كلمة الشاشة */
+    background: linear-gradient(to bottom, rgba(255, 30, 39, 0.35), transparent); /* إضافة تدرج أحمر */
+    border-top: 3px solid #ff1e27; /* خط أحمر يمثل شاشة السينما */
+    padding: 8px; /* المسافة الداخلية */
+    margin: 12px 0 18px; /* المسافات حول الشريط */
+    border-radius: 6px; /* تدوير الزوايا */
+    color: #ffffff; /* لون النص أبيض */
+    font-size: 0.9rem; /* حجم النص */
+}
+
+/* ترتيب مقاعد السينما في شبكة من ثمانية أعمدة */
+.seats-grid {
+    display: grid; /* استخدام نظام الشبكة */
+    grid-template-columns: repeat(8, 1fr); /* إنشاء ثمانية أعمدة متساوية */
+    gap: 8px; /* المسافة بين المقاعد */
+    margin-bottom: 16px; /* المسافة أسفل شبكة المقاعد */
+}
+
+/* التنسيق الأساسي لكل مقعد */
+.seat-btn {
+    padding: 9px 4px; /* المسافة الداخلية للمقعد */
+    border-radius: 6px; /* تدوير الزوايا */
+    border: 1px solid #444444; /* إطار رمادي */
+    background-color: #161616; /* خلفية المقعد */
+    color: #ffffff; /* لون رقم المقعد */
+    font-weight: 600; /* سماكة الرقم */
+    cursor: pointer; /* إظهار مؤشر الضغط */
+    font-size: 0.82rem; /* حجم رقم المقعد */
+}
+
+/* شكل المقعد بعد اختياره */
+.seat-btn.selected {
+    background-color: #ff1e27; /* خلفية حمراء للمقعد المختار */
+    border-color: #ff1e27; /* إطار أحمر */
+    color: #ffffff; /* لون الرقم أبيض */
+}
+
+/* شكل المقعد المحجوز مسبقاً */
+.seat-btn.booked {
+    background-color: #2a2a2a; /* خلفية رمادية داكنة */
+    border-color: #2a2a2a; /* إطار رمادي */
+    color: #777777; /* لون الرقم رمادي */
+    cursor: not-allowed; /* إظهار أن المقعد غير متاح للاختيار */
+}
+
+/* تنسيق دليل ألوان المقاعد المتاحة والمختارة والمحجوزة */
+.seats-legend {
+    display: flex; /* ترتيب الحالات بجانب بعضها */
+    gap: 18px; /* المسافة بين الحالات */
+    font-size: 0.88rem; /* حجم النص */
+    color: #ffffff; /* لون النص أبيض */
+}
+
+/* التنسيق الأساسي للدوائر الصغيرة في دليل المقاعد */
+.dot {
+    display: inline-block; /* عرض الدائرة بجانب النص */
+    width: 11px; /* عرض الدائرة */
+    height: 11px; /* ارتفاع الدائرة */
+    border-radius: 50%; /* تحويل الشكل إلى دائرة */
+    margin-left: 5px; /* مسافة بين الدائرة والنص */
+}
+
+/* لون الدائرة التي تمثل المقعد المتاح */
+.dot.available {
+    background-color: #161616;
+    border: 1px solid #ffffff;
+}
+
+/* لون الدائرة التي تمثل المقعد المختار */
+.dot.selected {
+    background-color: #ff1e27;
+}
+
+/* لون الدائرة التي تمثل المقعد المحجوز */
+.dot.booked {
+    background-color: #444444;
+}
+
+/* تنسيق عنوان بطاقة ملخص الحجز */
+.summary-card h2 {
+    color: #ff1e27; /* لون العنوان أحمر */
+    margin-top: 0; /* إزالة المسافة العلوية */
+}
+
+/* ترتيب صورة الفيلم واسمه داخل ملخص الحجز */
+.summary-movie-preview {
+    display: flex; /* وضع الصورة والمعلومات بجانب بعضها */
+    gap: 14px; /* المسافة بين الصورة والمعلومات */
+    align-items: center; /* محاذاة العناصر في المنتصف */
+    padding-bottom: 16px; /* المسافة أسفل المحتوى */
+    margin-bottom: 16px; /* المسافة أسفل القسم */
+    border-bottom: 1px solid #222222; /* خط فاصل أسفل معلومات الفيلم */
+}
+
+/* تحديد حجم صورة الفيلم داخل الملخص */
+.summary-movie-preview img {
+    width: 68px; /* عرض الصورة */
+    height: 96px; /* ارتفاع الصورة */
+    object-fit: cover; /* ملء المساحة مع الحفاظ على تناسب الصورة */
+    border-radius: 8px; /* تدوير زوايا الصورة */
+}
+
+/* تنسيق اسم الفيلم في الملخص */
+.summary-movie-preview h3 {
+    margin: 0 0 6px; /* إزالة الهامش العلوي وتحديد السفلي */
+    color: #ffffff; /* لون الاسم أبيض */
+    font-size: 1.05rem; /* حجم الخط */
+}
+
+/* تنسيق وصف الفيلم في الملخص */
+.summary-movie-preview p {
+    margin: 0; /* إزالة الهوامش */
+    color: #ffffff; /* لون النص أبيض */
+    font-size: 0.9rem; /* حجم الخط */
+}
+
+/* ترتيب بيانات الملخص مثل السعر والكمية */
+.summary-line {
+    display: flex; /* وضع البيانات على طرفي السطر */
+    justify-content: space-between; /* توزيع العناصر */
+    margin-bottom: 12px; /* المسافة أسفل السطر */
+    color: #ffffff; /* لون النص أبيض */
+}
+
+/* تنسيق السطر الذي يعرض المبلغ الإجمالي */
+.total-line {
+    border-top: 1px solid #262626; /* خط فاصل أعلى الإجمالي */
+    padding-top: 12px; /* مسافة بين الخط والإجمالي */
+    font-size: 1.15rem; /* تكبير حجم النص */
+    color: #ff1e27; /* لون الإجمالي أحمر */
+}
+
+/* جعل العنصر الذي يحمل هذا الكلاس بعرض كامل */
+.full-width {
+    width: 100%; /* العرض الكامل */
+    margin-top: 10px; /* مسافة أعلى العنصر */
+}
+
+/* التنسيق الأساسي لمربع رسائل تأكيد الحجز */
+.confirmation-box {
+    margin-top: 16px; /* المسافة أعلى المربع */
+    padding: 14px; /* المسافة الداخلية */
+    border-radius: 10px; /* تدوير الزوايا */
+    line-height: 1.7; /* المسافة بين أسطر الرسالة */
+    color: #ffffff; /* لون النص أبيض */
+}
+
+/* شكل رسالة نجاح العملية */
+.confirmation-box.success {
+    background-color: rgba(255, 30, 39, 0.14); /* خلفية حمراء شفافة */
+    border: 1px solid #ff1e27; /* إطار أحمر */
+}
+
+/* شكل رسالة الخطأ */
+.confirmation-box.error {
+    background-color: rgba(255, 255, 255, 0.08); /* خلفية بيضاء شفافة */
+    border: 1px solid #ffffff; /* إطار أبيض */
+}
+
+/* إخفاء العنصر الذي يحمل هذا الكلاس */
+.hidden {
+    display: none; /* عدم عرض العنصر على الصفحة */
+}
+
+/* =========================================
+   تنسيق الشاشات المتوسطة والصغيرة
+   ========================================= */
+
+/* تطبيق هذه التعديلات عندما يكون عرض الشاشة 820px أو أقل */
+@media (max-width: 820px) {
+
+    /* تحويل الأقسام ذات العمودين إلى عمود واحد لتناسب الشاشات الصغيرة */
+    .details-card,
+    .booking-grid,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* تقليل عدد أعمدة المقاعد من ثمانية إلى أربعة */
+    .seats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* =========================================
+   إضافة دعم الجوال فقط دون تغيير التنسيقات الأساسية
+   ========================================= */
+@media (max-width: 768px) {
+    html,
+    body {
+        overflow-x: hidden;
+        max-width: 100%;
+    }
+
+    header,
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav ul {
+        gap: 10px 14px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .nav-links a {
+        margin-right: 0;
+    }
+
+    .hero {
+        height: auto;
+        min-height: 65vh;
+        padding: 45px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .section {
+        padding: 40px 5%;
+    }
+
+    .section-header h2 {
+        font-size: 22px;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+
+    .movie-card img {
+        height: 220px;
+    }
+
+    .food-banner {
+        padding: 25px;
+    }
+
+    .food-text h2 {
+        font-size: 24px;
+    }
+
+    .movie-title {
+        font-size: 1.6rem;
+    }
+
+    .seats-legend {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIX - حجز التذاكر</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <header class="navbar">
+        <a href="index.html" class="logo">MOVIX</a>
+        <nav class="nav-links">
+            <a href="index.html">الرئيسية</a>
+            <a href="movies.html">الأفلام</a>
+            <a href="booking.html" class="active">حجز التذاكر</a>
+        </nav>
+    </header>
+
+    <main class="booking-container">
+        <h1 class="page-heading">حجز تذاكر السينما</h1>
+
+        <div class="booking-grid">
+            <!-- قسم اختيار الفيلم والوقت والمقاعد -->
+            <section class="booking-form-card">
+                <div class="form-group">
+                    <label for="movieSelect">اختر الفيلم</label>
+                    <select id="movieSelect" class="dark-input"></select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="showDate">تاريخ العرض</label>
+                        <input type="date" id="showDate" class="dark-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="showTime">وقت العرض</label>
+                        <select id="showTime" class="dark-input">
+                            <option value="05:00 PM">05:00 مساءً</option>
+                            <option value="08:00 PM">08:00 مساءً</option>
+                            <option value="10:30 PM">10:30 مساءً</option>
+                            <option value="12:45 AM">12:45 منتصف الليل</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>اختر المقاعد (سعر التذكرة: 45 ريال)</label>
+                    <div class="screen-bar">شاشة العرض</div>
+                    <div class="seats-grid" id="seatsGrid"></div>
+                    <div class="seats-legend">
+                        <span><i class="dot available"></i> متاح</span>
+                        <span><i class="dot selected"></i> مختار</span>
+                        <span><i class="dot booked"></i> محجوز</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ملخص الحجز وتأكيده -->
+            <aside class="summary-card" id="bookingSummary">
+                <h2>ملخص الحجز</h2>
+                <div class="summary-movie-preview" id="summaryPreview"></div>
+                <div class="summary-lines">
+                    <div class="summary-line">
+                        <span>التاريخ:</span>
+                        <strong id="summaryDate">-</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>الوقت:</span>
+                        <strong id="summaryTime">05:00 مساءً</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>المقاعد المختارة:</span>
+                        <strong id="summarySeats">لم يتم الاختيار</strong>
+                    </div>
+                    <div class="summary-line total-line">
+                        <span>الإجمالي:</span>
+                        <strong id="summaryTotal">0 ريال</strong>
+                    </div>
+                </div>
+                <button type="button" id="confirmBookingBtn" class="btn-neon full-width">تأكيد الحجز</button>
+                <div id="confirmationBox" class="confirmation-box hidden"></div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="Movies-data.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const TICKET_PRICE = 45;
+            const bookedSeats = ["A3", "A4", "B6", "C2", "D5", "D6"];
+            let selectedSeats = [];
+
+            const movieSelect = document.getElementById("movieSelect");
+            const showDate = document.getElementById("showDate");
+            const showTime = document.getElementById("showTime");
+            const seatsGrid = document.getElementById("seatsGrid");
+            const summaryPreview = document.getElementById("summaryPreview");
+            const summaryDate = document.getElementById("summaryDate");
+            const summaryTime = document.getElementById("summaryTime");
+            const summarySeats = document.getElementById("summarySeats");
+            const summaryTotal = document.getElementById("summaryTotal");
+            const confirmBtn = document.getElementById("confirmBookingBtn");
+            const confirmationBox = document.getElementById("confirmationBox");
+
+            // ضبط تاريخ افتراضي اليوم
+            const today = new Date().toISOString().split("T")[0];
+            showDate.value = today;
+            summaryDate.textContent = today;
+
+            // تعبئة قائمة الأفلام من moviesData
+            const urlParams = new URLSearchParams(window.location.search);
+            const preselectedId = urlParams.get("movieId");
+
+            if (typeof moviesData !== "undefined" && moviesData.length > 0) {
+                moviesData.forEach(movie => {
+                    const option = document.createElement("option");
+                    option.value = movie.id;
+                    option.textContent = `${movie.title} (${movie.duration})`;
+                    if (movie.id === preselectedId) {
+                        option.selected = true;
+                    }
+                    movieSelect.appendChild(option);
+                });
+            }
+
+            function renderMoviePreview() {
+                if (typeof moviesData === "undefined") return;
+                const currentMovie = moviesData.find(m => m.id === movieSelect.value) || moviesData[0];
+                if (!currentMovie) return;
+                summaryPreview.innerHTML = `
+                    <img src="${currentMovie.image}" alt="${currentMovie.title}" onerror="this.src='placeholder.jpg'">
+                    <div>
+                        <h3>${currentMovie.title}</h3>
+                        <p>★ ${currentMovie.rating} | ${currentMovie.duration}</p>
+                    </div>
+                `;
+            }
+
+            function updateSummary() {
+                const currentMovie = moviesData?.find(m => m.id === movieSelect.value);
+                summaryDate.textContent = showDate.value || "-";
+                summaryTime.textContent = showTime.options[showTime.selectedIndex].text;
+                summarySeats.textContent = selectedSeats.length > 0 ? selectedSeats.join("، ") : "لم يتم الاختيار";
+                summaryTotal.textContent = `${selectedSeats.length * TICKET_PRICE} ريال`;
+            }
+
+            // بناء شبكة المقاعد (4 صفوف × 8 مقاعد)
+            const rows = ["A", "B", "C", "D"];
+            rows.forEach(row => {
+                for (let num = 1; num <= 8; num++) {
+                    const seatCode = `${row}${num}`;
+                    const seatBtn = document.createElement("button");
+                    seatBtn.type = "button";
+                    seatBtn.className = "seat-btn";
+                    seatBtn.textContent = seatCode;
+
+                    if (bookedSeats.includes(seatCode)) {
+                        seatBtn.classList.add("booked");
+                        seatBtn.disabled = true;
+                    } else {
+                        seatBtn.addEventListener("click", () => {
+                            if (selectedSeats.includes(seatCode)) {
+                                selectedSeats = selectedSeats.filter(s => s !== seatCode);
+                                seatBtn.classList.remove("selected");
+                            } else {
+                                selectedSeats.push(seatCode);
+                                seatBtn.classList.add("selected");
+                            }
+                            updateSummary();
+                        });
+                    }
+                    seatsGrid.appendChild(seatBtn);
+                }
+            });
+
+            movieSelect.addEventListener("change", () => {
+                renderMoviePreview();
+                updateSummary();
+            });
+            showDate.addEventListener("change", updateSummary);
+            showTime.addEventListener("change", updateSummary);
+
+            confirmBtn.addEventListener("click", () => {
+                if (selectedSeats.length === 0) {
+                    confirmationBox.className = "confirmation-box error";
+                    confirmationBox.textContent = "يرجى اختيار مقعد واحد على الأقل قبل تأكيد الحجز.";
+                    return;
+                }
+                const currentMovie = moviesData?.find(m => m.id === movieSelect.value);
+                const ticketCode = "MVX-" + Math.floor(100000 + Math.random() * 900000);
+
+                confirmationBox.className = "confirmation-box success";
+                confirmationBox.innerHTML = `
+                    <strong>تم تأكيد حجزك بنجاح!</strong><br>
+                    رقم التذكرة: <span>${ticketCode}</span><br>
+                    الفيلم: ${currentMovie ? currentMovie.title : ""}<br>
+                    المقاعد: ${selectedSeats.join("، ")}<br>
+                    الإجمالي المدفوع: ${selectedSeats.length * TICKET_PRICE} ريال
+                `;
+            });
+
+            renderMoviePreview();
+            updateSummary();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIX Cinema | المأكولات والمشروبات</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .food-page {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .food-card {
+            background-color: #0a0a0a;
+            border: 1px solid #ff1e27;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            color: #ffffff;
+        }
+        .food-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .food-card h3 {
+            margin: 6px 0;
+            font-size: 18px;
+        }
+        .food-card p {
+            font-size: 13px;
+            color: #cccccc;
+            margin-bottom: 10px;
+        }
+        .food-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ff1e27;
+            margin-bottom: 12px;
+        }
+        .qty-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+        .qty-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            border: 1px solid #ff1e27;
+            background-color: #000000;
+            color: #ffffff;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .qty-btn:hover {
+            background-color: #ff1e27;
+        }
+        .order-summary-box {
+            background-color: #0a0a0a;
+            border: 1px solid #ff1e27;
+            border-radius: 12px;
+            padding: 24px;
+            color: #ffffff;
+        }
+        .order-summary-box h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .order-item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #222222;
+        }
+        .order-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 18px;
+        }
+        .order-confirm-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ff1e27;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .order-msg {
+            margin-top: 15px;
+            padding: 14px;
+            border-radius: 8px;
+            background-color: #142919;
+            border: 1px solid #2ecc71;
+            color: #ffffff;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="logo.jpg" alt="MOVIX Logo"></a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="movies.html">جميع الأفلام</a></li>
+                <li><a href="movies.html?cat=action">اكشن و رعب</a></li>
+                <li><a href="movies.html?cat=comedy">كوميديا و دراما</a></li>
+                <li><a href="movies.html?cat=cartoon">كرتون</a></li>
+                <li><a href="food.html" class="active">مأكولات</a></li>
+                <li><a href="booking.html">حجز التذاكر</a></li>
+                <li><a href="booking.html">حسابي و تذاكري</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="food-page">
+        <div class="section-header">
+            <h2>المأكولات والمشروبات</h2>
+        </div>
+
+        <div class="food-grid" id="foodGrid"></div>
+
+        <section class="order-summary-box">
+            <h2>ملخص طلب السناك</h2>
+            <div id="orderItems">لم يتم اختيار أصناف بعد.</div>
+            <div class="order-total-row">
+                <span>الإجمالي:</span>
+                <span id="orderTotal">0 ريال</span>
+            </div>
+            <button type="button" class="order-confirm-btn" id="confirmFoodOrder">تأكيد طلب المأكولات</button>
+            <div class="order-msg" id="foodOrderMsg"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>©️ 2026 MOVIX Cinema - جميع الحقوق محفوظة | موقع حجز سينمائي تجريبي</p>
+    </footer>
+
+    <script>
+        const foodItems = [
+            { id: "popcorn-lg", name: "فشار كبير طازج", desc: "فشار بالزبدة ساخن ومقرمش للجلسات الطويلة.", price: 22, image: "popcorn.jpg" },
+            { id: "nachos", name: "ناتشوز بالجبن والهالبينو", desc: "رقائق ذرة مقرمشة مع صوص جبن دافئ.", price: 25, image: "nachos.jpg" },
+            { id: "fries", name: "بطاطس مقرمشة", desc: "بطاطس ذهبية ساخنة مع صوصات متنوعة.", price: 16, image: "fries.jpg" },
+            { id: "combo", name: "بوكس السينما المزدوج", desc: "فشار كبير + 2 مشروب غازي + بطاطس.", price: 42, image: "combo.jpg" },
+            { id: "soda", name: "مشروب غازي بارد", desc: "كولا أو سبرايت أو فانتا مثلج.", price: 10, image: "soda.jpg" },
+            { id: "coffee", name: "قهوة / لاتيه ساخن", desc: "مشروب ساخن مثالي لأجواء الصالة.", price: 15, image: "coffee.jpg" }
+        ];
+
+        const quantities = {};
+        const foodGrid = document.getElementById("foodGrid");
+        const orderItemsBox = document.getElementById("orderItems");
+        const orderTotalEl = document.getElementById("orderTotal");
+        const confirmBtn = document.getElementById("confirmFoodOrder");
+        const msgBox = document.getElementById("foodOrderMsg");
+
+        foodItems.forEach(item => {
+            quantities[item.id] = 0;
+            foodGrid.innerHTML += `
+                <div class="food-card">
+                    <img src="${item.image}" alt="${item.name}" onerror="this.src='logo.jpg'">
+                    <h3>${item.name}</h3>
+                    <p>${item.desc}</p>
+                    <div class="food-price">${item.price} ريال</div>
+                    <div class="qty-controls">
+                        <button type="button" class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+                        <span id="qty-${item.id}">0</span>
+                        <button type="button" class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        function changeQty(id, delta) {
+            quantities[id] = Math.max(0, (quantities[id] || 0) + delta);
+            document.getElementById(`qty-${id}`).textContent = quantities[id];
+            renderOrderSummary();
+        }
+
+        function renderOrderSummary() {
+            let total = 0;
+            let html = "";
+
+            foodItems.forEach(item => {
+                const q = quantities[item.id] || 0;
+                if (q > 0) {
+                    const lineTotal = q * item.price;
+                    total += lineTotal;
+                    html += `
+                        <div class="order-item-row">
+                            <span>${item.name} × ${q}</span>
+                            <strong>${lineTotal} ريال</strong>
+                        </div>
+                    `;
+                }
+            });
+
+            orderItemsBox.innerHTML = html || "لم يتم اختيار أصناف بعد.";
+            orderTotalEl.textContent = `${total} ريال`;
+        }
+
+        confirmBtn.addEventListener("click", () => {
+            let total = 0;
+            const chosen = [];
+            foodItems.forEach(item => {
+                const q = quantities[item.id] || 0;
+                if (q > 0) {
+                    total += q * item.price;
+                    chosen.push(`${item.name} (${q})`);
+                }
+            });
+
+            if (chosen.length === 0) {
+                msgBox.style.display = "block";
+                msgBox.style.backgroundColor = "#2e1215";
+                msgBox.style.borderColor = "#ff1e27";
+                msgBox.textContent = "اختاري صنف واحد على الأقل قبل تأكيد الطلب.";
+                return;
+            }
+
+            const orderNum = "SNK-" + Math.floor(1000 + Math.random() * 9000);
+            msgBox.style.display = "block";
+            msgBox.style.backgroundColor = "#142919";
+            msgBox.style.borderColor = "#2ecc71";
+            msgBox.innerHTML = `
+                <strong>تم تسجيل طلب المأكولات بنجاح!</strong><br>
+                رقم الطلب: <strong>${orderNum}</strong><br>
+                الأصناف: ${chosen.join("، ")}<br>
+                الإجمالي: <strong>${total} ريال</strong>
+            `;
+        });
+    </script>
+
+</body>
+</html>
